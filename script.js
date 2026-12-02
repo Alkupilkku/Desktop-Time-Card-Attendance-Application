@@ -75,12 +75,12 @@ setInterval(paivitaKello, 1000);
 }
 //henkilö kortti testitoiminta
 const henkilosto = [
-  { nimi: "Matti Meikäläinen", kielet: [] },
-  { nimi: "Seppo Selkeä", kielet: [] },
-  { nimi: "Matti Meikäläinen", kielet: [] },
-  { nimi: "Seppo Selkeä", kielet: [] },
-  { nimi: "Matti Meikäläinen", kielet: [] },
-  { nimi: "Seppo Selkeä", kielet: [] }
+  { nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", keyfobId: "" },
+  { nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", keyfobId: "" },
+  { nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", keyfobId: "" },
+  { nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", keyfobId: "" },
+  { nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", keyfobId: "" },
+  { nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", keyfobId: "" }
 ]
 
 const kortti = document.getElementsByClassName("henkilo-kortti")
@@ -112,8 +112,8 @@ for (let i = 0; i < henkilosto.length; i++) {
 
 //ohjaaja kortti testitoiminta
 const ohjaajatLista = [
-  { nimi: "Katri Kätevä", lisatiedot: "Paikalla 10:00-18:00", kielet: [] },
-  { nimi: "Seppo Selkeä", lisatiedot: "Paikalla 10:00-16:00", kielet: [] }
+  { nimi: "Katri Kätevä", lisatiedot: "Paikalla 10:00-18:00", kielet: [], rooli: "Admin" },
+  { nimi: "Seppo Selkeä", lisatiedot: "Paikalla 10:00-16:00", kielet: [], rooli: "Admin" }
 ]
 
 const ohjaajaKortti = document.getElementsByClassName("ohjaaja-kortti")
@@ -215,7 +215,7 @@ forms.innerHTML = `
   <button type="submit" id="hyvaksy">Lisää Työntekijä</button>
   </form>
 `
-if(tyontekijaLisaa){
+if(forms && tyontekijaLisaa[0]){
 tyontekijaLisaa[0].appendChild(forms)
 }
 
@@ -245,3 +245,22 @@ form.addEventListener("submit", function (event) {
 }
 
 //Keytagin lukijan testaus
+const muuntamatonId = "12:34:56:78:2b:12:gr";
+const leimakortinId = muuntamatonId.toUpperCase();
+
+//admin kirjautuminen
+
+const openBtn = document.querySelector("#open-admin-modal");
+const dialog = document.querySelector("#kirjautumis-dialog");
+const closeBtn = document.querySelector("#close-admin-modal");
+const laheta = document.querySelector("#laheta");
+const etusivu = document.querySelector("#etusivu");
+
+if(dialog){
+openBtn.addEventListener("click", () => dialog.showModal());
+closeBtn.addEventListener("click", () => dialog.close());
+
+laheta.addEventListener("click", () => window.location.href = "admin.html");
+}
+if(etusivu){
+etusivu.addEventListener("click", () => window.location.href = "index.html");}
