@@ -16,17 +16,32 @@
       <div class="leimakortti">
         <h1 class="otsikko">Leimakortti</h1>
       </div>
-      <p class="block aika">3:52</p>
-      <div class="block weather">4C</div>
-      <a href="admin.html" class="block sign-in">Admin kirjautuminen</a>
+      <div class="block aika"></div>
+      <div class="block weather"></div> 
+      <button id="open-admin-modal" class="block sign-in">Admin kirjautuminen</button>
+      
+        <dialog id="kirjautumis-dialog">
+          <form class="admin-kirjautuminen">
+            <label for="nimi">Käyttäjätunnus</label>
+          <input type="text" id="nimi" placeholder="Käyttäjätunnus">
+          <label for="salasana">Salasana</label>
+          <input type="password" id="salasana" placeholder="Salasana">
+          <button id="laheta" type="button">Lähetä</button>
+          <button id="close-admin-modal" type="button">Sulje</button>
+          </form>
+        </dialog>
+    
     </header>
     <main class="tiedot">
       <section class="lasnaolijat-wrapper">
         <div class="lasnaolijat-container">
           <h3>Napauta RFID-lätkää puhelimen päällä tai kirjaudu tunnuksillasi sisään</h3>
-          <p class="bubble paikalla">Paikalla</p>
-          <p class="bubble odottaa">Odottaa</p>
-          <p class="bubble poissa">Poissa</p>
+          <!--Erottelu paikalla olo kuplille -->
+          <div>
+            <p class="bubble paikalla">Paikalla</p>
+            <p class="bubble odottaa">Odottaa</p>
+            <p class="bubble poissa">Poissa</p>
+          </div>
         </div>
         <div class="block tyontekijat-wrapper">
           <!--Tallenetut henkilöstöt  -->
