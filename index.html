@@ -17,20 +17,23 @@
         <h1 class="otsikko">Leimakortti</h1>
       </div>
       <div class="block aika"></div>
-      <div class="block weather"></div> 
+      <div class="block weather"></div>
+      <!-- Admin kirjautuminen-->
       <button id="open-admin-modal" class="block sign-in">Admin kirjautuminen</button>
-      
-        <dialog id="kirjautumis-dialog">
-          <form class="admin-kirjautuminen">
-            <label for="nimi">Käyttäjätunnus</label>
-          <input type="text" id="nimi" placeholder="Käyttäjätunnus">
+      <dialog id="kirjautumis-dialog">
+        <form class="admin-kirjautuminen">
+          <label for="nimi">Käyttäjätunnus</label>
+          <br>
+          <input type="text" id="nimi"  class="kayttajatunnus" placeholder="Käyttäjätunnus">
+          <br>
           <label for="salasana">Salasana</label>
-          <input type="password" id="salasana" placeholder="Salasana">
+          <br>
+          <input type="password" id="salasana" class="salasana" placeholder="Salasana">
+          <br>
           <button id="laheta" type="button">Lähetä</button>
           <button id="close-admin-modal" type="button">Sulje</button>
-          </form>
-        </dialog>
-    
+        </form>
+      </dialog>
     </header>
     <main class="tiedot">
       <section class="lasnaolijat-wrapper">

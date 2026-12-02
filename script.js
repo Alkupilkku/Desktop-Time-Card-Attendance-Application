@@ -5,7 +5,7 @@ const paikalla = document.getElementsByClassName("paikalla")
 const poissa = document.getElementsByClassName("poissa")
 const odottaa = document.getElementsByClassName("odottaa")
 const tyontekijat = document.getElementsByClassName("tyontekijat-wrapper")
-const tyontekijatAdmin = document.getElementsByClassName("lasnaolijat-wrapper")
+const tyontekijatAdmin = document.getElementsByClassName("tyontekijat-admin")
 const tyontekijaLisaa = document.getElementsByClassName("side-wrapper-admin")
 const ohjaajat = document.getElementsByClassName("ohjaajat")
 
@@ -50,46 +50,48 @@ setInterval(loadWeather, 10 * 60 * 1000);
 // Aika osio
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-const tuntiMuotoilija =  Intl.DateTimeFormat("fi-FI", {
-timeZone,
-timeStyle: 'medium'
+const tuntiMuotoilija = Intl.DateTimeFormat("fi-FI", {
+  timeZone,
+  timeStyle: 'medium'
 });
-const paivaMuotoilija =  Intl.DateTimeFormat("fi-FI", {
-timeZone,
-dateStyle: 'full',
+const paivaMuotoilija = Intl.DateTimeFormat("fi-FI", {
+  timeZone,
+  dateStyle: 'full',
 });
 
-function paivitaKello (){
-const nyt = new Date();
-const nykyinenAika = tuntiMuotoilija.format(nyt);
-const nykyinenPaiva = paivaMuotoilija.format(nyt);
-if(aika){
-aika.innerHTML = `
+function paivitaKello() {
+  const nyt = new Date();
+  const nykyinenAika = tuntiMuotoilija.format(nyt);
+  const nykyinenPaiva = paivaMuotoilija.format(nyt);
+  if (aika) {
+    aika.innerHTML = `
 <div class="kellonAika">${nykyinenAika}</div>
 <div class="paivamaara">${nykyinenPaiva}</div>
 `}
 };
-if(aika){
-paivitaKello();
-setInterval(paivitaKello, 1000);
+if (aika) {
+  paivitaKello();
+  setInterval(paivitaKello, 1000);
 }
+
+
 //henkilö kortti testitoiminta
 const henkilosto = [
-  { nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", keyfobId: "" },
-  { nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", keyfobId: "" },
-  { nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", keyfobId: "" },
-  { nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", keyfobId: "" },
-  { nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", keyfobId: "" },
-  { nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", keyfobId: "" }
+  { nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", UID: "" },
+  { nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", UID: "" },
+  { nimi: "Heimo Häikäsevä", kielet: [], tila: "odottaa", UID: "" },
+  { nimi: "Laura Loistava", kielet: [], tila: "paikalla", UID: "" },
+  { nimi: "Tanja Taitava", kielet: [], tila: "paikalla", UID: "" },
+  { nimi: "Repe Reipas", kielet: [], tila: "poissa", UID: "" }
 ]
 
 const kortti = document.getElementsByClassName("henkilo-kortti")
-if(tyontekijat){
+if (tyontekijat && tyontekijat.length > 0) {
   tyontekijat[0].innerHTML = "";
 }
 
 for (let i = 0; i < henkilosto.length; i++) {
-  const henkiloLaatikko = document.createElement("div");
+  const henkiloLaatikko = document.createElement("button");
   henkiloLaatikko.classList.add("henkilo-kortti");
   henkiloLaatikko.innerHTML = `
   <h3>${henkilosto[i].nimi}</h3>
@@ -99,16 +101,50 @@ for (let i = 0; i < henkilosto.length; i++) {
   const henkilonKieli = henkilosto[i].kielet;
   const tyontekija = henkilosto[i].nimi;
 
-  henkilonKieli.forEach((kieliId) =>{
+  henkilonKieli.forEach((kieliId) => {
     const lippu = saaLippu(kieliId, tyontekija)
-     if (lippu) {
-    lippuSailio.appendChild(lippu)
-  }
+    if (lippu) {
+      lippuSailio.appendChild(lippu)
+    }
   });
 
-  if(tyontekijat){
+  if (tyontekijat[0]) {
     tyontekijat[0].appendChild(henkiloLaatikko)
-  }}
+  }
+}
+
+
+//Henkilö tiedot admin puoli testaus
+if(tyontekijatAdmin && tyontekijatAdmin.length > 0){
+  tyontekijatAdmin[0].innerHTML = "";
+}
+
+for (let i = 0; i < henkilosto.length; i++) {
+  const henkiloLaatikkoAdmin = document.createElement("div");
+  henkiloLaatikkoAdmin.classList.add("tyontekijat-admin");
+  henkiloLaatikkoAdmin.innerHTML = `
+  <p>${henkilosto[i].nimi}</p>
+  <p class="liput"></p>
+  <p>${henkilosto[i].aika}</p>
+  <p>${henkilosto[i].tila}</p>
+  <p>${henkilosto[i].UID}</p>
+  `
+  const lippuSailio = henkiloLaatikkoAdmin.querySelector(".liput")
+  const henkilonKieli = henkilosto[i].kielet;
+  const tyontekija = henkilosto[i].nimi;
+
+  henkilonKieli.forEach((kieliId) => {
+    const lippu = saaLippu(kieliId, tyontekija)
+    if (lippu) {
+      lippuSailio.appendChild(lippu)
+    }
+  });
+
+  if (tyontekijatAdmin[0]) {
+    tyontekijatAdmin[0].appendChild(henkiloLaatikkoAdmin)
+  }
+}
+
 
 //ohjaaja kortti testitoiminta
 const ohjaajatLista = [
@@ -128,9 +164,11 @@ for (let i = 0; i < ohjaajatLista.length; i++) {
   <p>${ohjaajatLista[i].kielet}</p>
   
   `
-  if(ohjaajat){
-  ohjaajat[0].appendChild(ohjaajaLaatikko)
-}}
+  if (ohjaajat) {
+    ohjaajat[0].appendChild(ohjaajaLaatikko)
+  }
+}
+
 
 //Kielien lippulista
 const kieliLista = [
@@ -190,6 +228,8 @@ function saaLippu(kieliId, annettuNimi) {
   return img
 
 }
+
+
 //Dynaaminen lomake kielilistaa varten
 
 const dropdown = kieliLista.map((kieli) => `<option value=${kieli.id}>${kieli.nimi}</option>`).join("")
@@ -215,38 +255,42 @@ forms.innerHTML = `
   <button type="submit" id="hyvaksy">Lisää Työntekijä</button>
   </form>
 `
-if(forms && tyontekijaLisaa[0]){
-tyontekijaLisaa[0].appendChild(forms)
+if (forms && tyontekijaLisaa[0]) {
+  tyontekijaLisaa[0].appendChild(forms)
 }
 
 const form = document.querySelector('tyontekija-form');
 
-if(form){
-form.addEventListener("submit", function (event) {
-  event.preventDefault()
-  const nimi = document.querySelector('#nimi')
-  const kielet = document.querySelector('#kielet')
-  const yhteystiedot = document.querySelector('#yhteystiedot')
-  const nimiArvo = (nimi.value);
-  const yhteystietoArvo = (yhteystiedot.value);
-  const kieliValinnat = [...kielet.selectedOptions].map((kieli) => kieli.value)
-  if (henkilosto.find(henkilo => henkilo.nimi === nimiArvo)) {
-    kieliValinnat.forEach((kieli) => valitseKieli(kieli, nimiArvo))
-  }
-  else {
-    const henkilo = {
-      nimi: nimiArvo,
-      yhteystiedot: yhteystietoArvo,
-      kielet: kieliValinnat
+if (form) {
+  form.addEventListener("submit", function (event) {
+    event.preventDefault()
+    const nimi = document.querySelector('#nimi')
+    const kielet = document.querySelector('#kielet')
+    const yhteystiedot = document.querySelector('#yhteystiedot')
+    const nimiArvo = (nimi.value);
+    const yhteystietoArvo = (yhteystiedot.value);
+    const kieliValinnat = [...kielet.selectedOptions].map((kieli) => kieli.value)
+    if (henkilosto.find(henkilo => henkilo.nimi === nimiArvo)) {
+      kieliValinnat.forEach((kieli) => valitseKieli(kieli, nimiArvo))
     }
-    henkilosto.push(henkilo)
-  }
-});
+    else {
+      const henkilo = {
+        nimi: nimiArvo,
+        yhteystiedot: yhteystietoArvo,
+        kielet: kieliValinnat
+      }
+      henkilosto.push(henkilo)
+    }
+  });
 }
+
 
 //Keytagin lukijan testaus
 const muuntamatonId = "12:34:56:78:2b:12:gr";
 const leimakortinId = muuntamatonId.toUpperCase();
+
+
+//strict regex for desfire ^04[0-9A-F]{12}$ less strict ^[0-9A-F]{14}$
 
 //admin kirjautuminen
 
@@ -256,11 +300,12 @@ const closeBtn = document.querySelector("#close-admin-modal");
 const laheta = document.querySelector("#laheta");
 const etusivu = document.querySelector("#etusivu");
 
-if(dialog){
-openBtn.addEventListener("click", () => dialog.showModal());
-closeBtn.addEventListener("click", () => dialog.close());
+if (dialog) {
+  openBtn.addEventListener("click", () => dialog.showModal());
+  closeBtn.addEventListener("click", () => dialog.close());
 
-laheta.addEventListener("click", () => window.location.href = "admin.html");
+  laheta.addEventListener("click", () => window.location.href = "admin.html");
 }
-if(etusivu){
-etusivu.addEventListener("click", () => window.location.href = "index.html");}
+if (etusivu) {
+  etusivu.addEventListener("click", () => window.location.href = "index.html");
+}

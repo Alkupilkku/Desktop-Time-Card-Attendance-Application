@@ -11,12 +11,14 @@ h1 {
 
 h2 {
   color: lightsalmon;
+  text-align: center;
 }
 
 h3 {
   font-size: larger;
   padding: 0px 10px;
   margin: 10px 0px 5px;
+  text-align: center;
 }
 
 .main-wrapper {
@@ -40,10 +42,9 @@ h3 {
   background-color: lightgreen;
   border-radius: 10px;
   flex-flow: column wrap;
-  justify-content: center;
   margin: 8px;
   padding: 5px 7px;
-  text-align: center;
+  text-align: baseline;
 }
 
 .ylin-container {
@@ -132,7 +133,7 @@ p {
   padding: 7px;
   margin: 5px;
   height: 150px;
-  width: 300px;
+  width: 316px;
   text-align: end;
 }
 
@@ -218,11 +219,16 @@ textarea {
   border-radius: 10px;
   color: black;
   background-color: beige;
-  border-color: beige;
+  border:1px solid beige;
   box-sizing: border-box;
   font-size: 15px;
   padding: 10px 15px;
   width: 97%;
+}
+
+input[type="text"].kayttajatunnus,
+input[type="password"].salasana{
+  width: 100%;
 }
 
 #hyvaksy {
@@ -269,11 +275,14 @@ a:visited {
   padding: 12px 50px 12px 50px;
   margin: 2px;
   width: fit-content;
+  font-size: 18px;
 }
-a{
+
+a {
   font-weight: bold;
   font-size: 19px;
 }
+
 .edit {
   border: black;
 }
@@ -320,7 +329,8 @@ form {
 .logo {
   background-color: aquamarine;
 }
-dialog{
+
+dialog {
   background-color: blanchedalmond;
   border-radius: 10px;
   border-color: rgb(240, 226, 101);
@@ -329,10 +339,24 @@ dialog{
 }
 
 #laheta,
-#close-admin-modal{
-    background-color: blanchedalmond;
+#close-admin-modal {
+  background-color: blanchedalmond;
   border-radius: 10px;
   border-color: rgb(240, 226, 101);
   font-size: 18px;
   font-weight: 700;
+}
+.listat{
+    display: flex;
+  flex-flow: row wrap;
+  gap: 1em;
+  justify-content: space-between;
+}
+
+.tyontekijat-admin {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0em;
+  justify-content: space-between;
+  width: 100%;
 }
