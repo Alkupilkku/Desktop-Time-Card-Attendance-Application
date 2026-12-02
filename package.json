@@ -1,1 +1,27 @@
-{}
+{
+  "name": "desktop-time-card-attendance-application",
+  "version": "1.0.0",
+  "description": "Desktop Time Card & Attendance Application",
+  "main": "main.js",
+  "scripts": {
+    "server": "node server.js",
+    "start": "electron .",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alkupilkku/Desktop-Time-Card-Attendance-Application.git"
+  },
+  "author": "",
+  "license": "ISC"
+}
