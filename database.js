@@ -2,6 +2,9 @@ const Database = require("better-sqlite3");
 const db = new Database("./database.db");
 db.pragma("foreign_keys = ON");
 
+//*
+// Luo taulut, jos niitä ei ole olemassa  
+//*
 db.exec(`
     CREATE TABLE IF NOT EXISTS henkilot(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
