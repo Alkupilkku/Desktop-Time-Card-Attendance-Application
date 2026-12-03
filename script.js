@@ -115,7 +115,7 @@ for (let i = 0; i < henkilosto.length; i++) {
 
 
 //Henkilö tiedot admin puoli testaus
-if(tyontekijatAdmin && tyontekijatAdmin.length > 0){
+if (tyontekijatAdmin && tyontekijatAdmin.length > 0) {
   tyontekijatAdmin[0].innerHTML = "";
 }
 
@@ -126,7 +126,7 @@ for (let i = 0; i < henkilosto.length; i++) {
   <p>${henkilosto[i].nimi}</p>
   <p class="liput"></p>
   <p>${henkilosto[i].aika}</p>
-  <p>${henkilosto[i].tila}</p>
+  <button class="tila-kisko"><span class="tila-nuppi">${henkilosto[i].tila}</span></button>
   <p>${henkilosto[i].UID}</p>
   `
   const lippuSailio = henkiloLaatikkoAdmin.querySelector(".liput")
@@ -230,7 +230,7 @@ function saaLippu(kieliId, annettuNimi) {
 }
 
 
-//Dynaaminen lomake kielilistaa varten
+//Dynaaminen työntekijän lisäys lomake kielilistaa varten
 
 const dropdown = kieliLista.map((kieli) => `<option value=${kieli.id}>${kieli.nimi}</option>`).join("")
 const forms = document.createElement("div");
@@ -286,7 +286,7 @@ if (form) {
 
 
 //Keytagin lukijan testaus
-const muuntamatonId = "12:34:56:78:2b:12:gr";
+const muuntamatonId = "12:34:56:78:2b:12:fa";
 const leimakortinId = muuntamatonId.toUpperCase();
 
 
@@ -309,3 +309,6 @@ if (dialog) {
 if (etusivu) {
   etusivu.addEventListener("click", () => window.location.href = "index.html");
 }
+
+//henkilökortti modaali ja sen funktiot
+
