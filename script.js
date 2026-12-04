@@ -121,14 +121,40 @@ if (tyontekijatAdmin && tyontekijatAdmin.length > 0) {
 
 for (let i = 0; i < henkilosto.length; i++) {
   const henkiloLaatikkoAdmin = document.createElement("div");
+  const tamanHetkinenTila = henkilosto[i].tila;
   henkiloLaatikkoAdmin.classList.add("tyontekijat-admin");
   henkiloLaatikkoAdmin.innerHTML = `
   <p>${henkilosto[i].nimi}</p>
   <p class="liput"></p>
   <p>${henkilosto[i].aika}</p>
-  <button class="tila-kisko"><span class="tila-nuppi">${henkilosto[i].tila}</span></button>
+  <div class="tila-kisko">
+  <span class="tila-palikka1">Paikalla</span>
+  <span class="tila-palikka2">Odottaa</span>
+  <span class="tila-palikka3">Poissa</span>
+  </div>
   <p>${henkilosto[i].UID}</p>
   `
+   const palikka1 = henkiloLaatikkoAdmin.querySelector(".tila-palikka1");
+  const palikka2 = henkiloLaatikkoAdmin.querySelector(".tila-palikka2");
+  const palikka3 = henkiloLaatikkoAdmin.querySelector(".tila-palikka3");
+  if (tamanHetkinenTila == "paikalla") {
+    palikka1.classList.remove("paikalla")
+    palikka2.classList.remove("odottaa")
+    palikka3.classList.remove("poissa")
+    palikka1.classList.add("paikalla")
+  }
+  if (tamanHetkinenTila == "odottaa") {
+    palikka1.classList.remove("paikalla")
+    palikka2.classList.remove("odottaa")
+    palikka3.classList.remove("poissa")
+    palikka2.classList.add("odottaa")
+  }
+  if (tamanHetkinenTila == "poissa") {
+    palikka1.classList.remove("paikalla")
+    palikka2.classList.remove("odottaa")
+    palikka3.classList.remove("poissa")
+    palikka3.classList.add("poissa")
+  }
   const lippuSailio = henkiloLaatikkoAdmin.querySelector(".liput")
   const henkilonKieli = henkilosto[i].kielet;
   const tyontekija = henkilosto[i].nimi;
@@ -144,6 +170,7 @@ for (let i = 0; i < henkilosto.length; i++) {
     tyontekijatAdmin[0].appendChild(henkiloLaatikkoAdmin)
   }
 }
+
 
 
 //ohjaaja kortti testitoiminta

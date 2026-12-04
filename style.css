@@ -37,15 +37,9 @@ h3 {
   box-shadow: 4px 5px 10px goldenrod;
 }
 
-.odottaa,
-.poissa,
-.paikalla {
-  padding: 5px 15px;
-}
-
-.kuplat{
-display: flex;
-align-items: center;
+.kuplat {
+  display: flex;
+  align-items: center;
 }
 
 .block {
@@ -103,18 +97,6 @@ align-items: center;
   flex: 8;
 }
 
-.paikalla {
-  background-color: greenyellow;
-}
-
-.odottaa {
-  background-color: grey;
-}
-
-.poissa {
-  background-color: orange;
-}
-
 .olijat-box {
   justify-content: baseline;
   flex-grow: 1;
@@ -135,7 +117,7 @@ p {
   border-radius: 10px;
   border: 2px solid transparent;
   background-clip: padding-box, border-box;
-  background-image:linear-gradient(rgb(30, 170, 158), rgb(30, 170, 158)) ,linear-gradient(55deg, purple, blue);
+  background-image: linear-gradient(rgb(30, 170, 158), rgb(30, 170, 158)), linear-gradient(55deg, purple, blue);
   gap: 8px;
   display: flex;
   flex-flow: column wrap;
@@ -369,11 +351,62 @@ dialog {
   border-top: 2px solid rgb(194, 0, 0);
 }
 
-.tila-kisko{
-background-color: green;
-border-radius: 20px;
+.tila-kisko {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: 20px;
+  flex: 1;
+  overflow: hidden;
 }
-.tila-nuppi{
-  background-color: aqua;
-  padding: 21px 46px;
+
+.tila-palikka1,
+.tila-palikka2,
+.tila-palikka3 {
+  align-items: center;
+  display: flex;
+  position: relative;
+  background-color: white;
+  flex: 1 1 0;
+  transition: 1s;
+  font-size: 18px;
+  font-weight: 500;
+  justify-content: center;
+  min-width: 0;
+  z-index: 1;
+}
+
+.tila-palikka1 {
+  border-radius: 20px 0px 0px 20px;
+}
+
+.tila-palikka3 {
+  border-radius: 0px 20px 20px 0px;
+}
+.paikalla {
+  position: relative;
+  background-color: greenyellow;
+  z-index: 5;
+}
+
+.odottaa {
+  position: relative;
+  background-color: grey;
+  z-index: 5;
+}
+
+.poissa {
+  position: relative;
+  background-color: orange;
+  z-index: 5;
+}
+.odottaa,
+.poissa,
+.paikalla {
+  padding: 5px 15px;
+  
+}
+
+.henkilo-asetukset{
+  width: 40vw;
+  height: 40vh;
 }
