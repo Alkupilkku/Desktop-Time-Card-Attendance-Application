@@ -291,7 +291,10 @@ a {
   flex: auto;
   padding: 10px;
 }
-
+.ohjaajat-otsikko{
+  padding: 5px;
+  margin: 12px 4px;
+}
 .ohjaajat {
   background-color: rgb(160, 177, 160);
   border-radius: 10px;

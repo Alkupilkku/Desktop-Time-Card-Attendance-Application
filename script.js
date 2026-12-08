@@ -115,8 +115,6 @@ for (let i = 0; i < henkilosto.length; i++) {
       dialogi.showModal();
     }
   });
-
-
   if (tyontekijat[0]) {
     tyontekijat[0].appendChild(henkiloLaatikko)
   }
@@ -351,22 +349,23 @@ if (etusivu) {
 }
 
 
-//henkilökortti modaali ja sen funktiot
+//henkilökortti modaali ja sen toiminnot
 
 const salasanaNappi = document.querySelector("#salasananAsetus");
-const kulkuTunnisteNappi = document.querySelector("#keytagAsetus");
+const kulkutunnisteNappi = document.querySelector("#keytagAsetus");
 const salasanaOsa = document.querySelector("#salasana-osa");
-const kulkuTunnisteOsa = document.querySelector("#kulkuTunniste-osa");
+const kulkutunnisteOsa = document.querySelector("#kulkutunniste-osa");
+const tallennaKulkutunniste = document.querySelector("#tallenna-kulkutunniste")
 
-if (salasanaNappi && salasanaOsa && kulkuTunnisteOsa) {
+if (salasanaNappi && salasanaOsa && kulkutunnisteOsa) {
   salasanaNappi.addEventListener("click", () => {
     salasanaOsa.hidden = false;
-    kulkuTunnisteOsa.hidden = true;
+    kulkutunnisteOsa.hidden = true;
   })
 }
-if (kulkuTunnisteNappi && salasanaOsa && kulkuTunnisteOsa) {
-  kulkuTunnisteNappi.addEventListener("click", () => {
-    kulkuTunnisteOsa.hidden = false;
+if (kulkutunnisteNappi && salasanaOsa && kulkutunnisteOsa) {
+  kulkutunnisteNappi.addEventListener("click", () => {
+    kulkutunnisteOsa.hidden = false;
     salasanaOsa.hidden = true;
   })
 }
