@@ -211,11 +211,12 @@ textarea {
   border-radius: 10px;
   color: black;
   background-color: beige;
-  border: 1px solid beige;
+  border: 1px solid grey;
   box-sizing: border-box;
   font-size: 15px;
   padding: 10px 15px;
   width: 97%;
+  margin: 4px;
 }
 
 input[type="text"].kayttajatunnus,
@@ -406,7 +407,23 @@ dialog {
   
 }
 
-.henkilo-asetukset{
-  width: 40vw;
-  height: 40vh;
+.henkilo-asetukset,
+.admin-kirjautuminen{
+  width: 30vw;
+  height: 24vh;
+}
+
+button[type="button"]#salasananAsetus,
+button[type="button"]#keytagAsetus,
+button[type="submit"]#tallenna-kulkutunniste,
+button[type="submit"]#tallenna,
+button[type="button"]#close-modal{
+  border-radius: 10px;
+  color: black;
+  background-color: beige;
+  border: 1px solid grey;
+  box-sizing: border-box;
+  font-size: 15px;
+  padding: 10px 15px;
+  margin: 4px;
 }

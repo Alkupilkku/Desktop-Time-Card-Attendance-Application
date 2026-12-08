@@ -21,10 +21,11 @@
       <!-- Admin kirjautuminen-->
       <button id="open-admin-modal" class="block sign-in">Admin kirjautuminen</button>
       <dialog id="kirjautumis-dialog">
+        <h3>Sisäänkirjautuminen</h3>
         <form class="admin-kirjautuminen">
           <label for="nimi">Käyttäjätunnus</label>
           <br>
-          <input type="text" id="nimi"  class="kayttajatunnus" placeholder="Käyttäjätunnus">
+          <input type="text" id="nimi" class="kayttajatunnus" placeholder="Käyttäjätunnus">
           <br>
           <label for="salasana">Salasana</label>
           <br>
@@ -67,21 +68,33 @@
       </div>
     </main>
   </div>
-  <button id="henkiloKortti-modaali-painike"></button>
-    <dialog id="henkiloKortti-modaali">
-          <form class="henkilo-asetukset">
-          <label for="salasana">Aseta salasana</label>
-          <br>
-          <input type="password" id="salasana" class="salasana" placeholder="Salasana">
-          <br>
-          <label for="salasana2">Syötä salasana uudelleen</label>
-          <br>
-          <input type="password" id="salasana2" class="salasana" placeholder="Salasana">
-          <br>
-          <button id="tallenna" type="button">Tallenna salasana</button>
-          <button id="close-admin-modal" type="button">Sulje</button>
-        </form>
-    </dialog>
+  <!--Henkilö korttien yhteinen modaali, id check-->
+  <dialog id="henkiloKortti-modaali">
+    <h3>Sisäänkirjautuminen</h3>
+    <form class="henkilo-asetukset">
+      <div class="modaali-valinnat">
+      <button id="salasananAsetus" type="button">Muuta salasanaa</button>
+      <button id="keytagAsetus" type="button">Lisää kulkutunniste</button>
+      </div>
+      <div id="salasana-osa" hidden>
+        <label for="salasana">Aseta salasana</label>
+        <br>
+        <input type="password" id="salasana" class="salasana" placeholder="Salasana" autocomplete="new-password">
+        <br>
+        <label for="salasana2">Syötä salasana uudelleen</label>
+        <br>
+        <input type="password" id="salasana2" class="salasana" placeholder="Salasana" autocomplete="new-password">
+        <br>
+        <button id="tallenna" type="submit">Tallenna salasana</button>
+      </div>
+      <div id="kulkuTunniste-osa" hidden>
+        <label for="kulkuTunniste">Näytä kulkutunnisteesi</label>
+        <br>
+        <button id="tallenna-kulkutunniste" type="submit">Tallenna kulkutunniste</button>
+      </div>
+      <button id="close-modal" type="button">Sulje</button>
+    </form>
+  </dialog>
   <script src="script.js"></script>
 </body>
 

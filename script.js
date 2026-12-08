@@ -90,9 +90,12 @@ if (tyontekijat && tyontekijat.length > 0) {
   tyontekijat[0].innerHTML = "";
 }
 
+const closeButton = document.querySelector("#close-modal");
+const dialogi = document.querySelector("#henkiloKortti-modaali");
 for (let i = 0; i < henkilosto.length; i++) {
   const henkiloLaatikko = document.createElement("button");
-  henkiloLaatikko.classList.add("henkilo-kortti");
+  henkiloLaatikko.type = "button";
+  henkiloLaatikko.classList.add("henkilo-kortti", "henkiloKortti-modaali");
   henkiloLaatikko.innerHTML = `
   <h3>${henkilosto[i].nimi}</h3>
   <div class="liput"></div>
@@ -107,11 +110,21 @@ for (let i = 0; i < henkilosto.length; i++) {
       lippuSailio.appendChild(lippu)
     }
   });
+  henkiloLaatikko.addEventListener("click", () => {
+    if (dialogi) {
+      dialogi.showModal();
+    }
+  });
+
 
   if (tyontekijat[0]) {
     tyontekijat[0].appendChild(henkiloLaatikko)
   }
 }
+if (dialogi) {
+  closeButton.addEventListener("click", () => dialogi.close());
+}
+
 
 
 //Henkilö tiedot admin puoli testaus
@@ -134,7 +147,7 @@ for (let i = 0; i < henkilosto.length; i++) {
   </div>
   <p>${henkilosto[i].UID}</p>
   `
-   const palikka1 = henkiloLaatikkoAdmin.querySelector(".tila-palikka1");
+  const palikka1 = henkiloLaatikkoAdmin.querySelector(".tila-palikka1");
   const palikka2 = henkiloLaatikkoAdmin.querySelector(".tila-palikka2");
   const palikka3 = henkiloLaatikkoAdmin.querySelector(".tila-palikka3");
   if (tamanHetkinenTila == "paikalla") {
@@ -337,5 +350,23 @@ if (etusivu) {
   etusivu.addEventListener("click", () => window.location.href = "index.html");
 }
 
+
 //henkilökortti modaali ja sen funktiot
 
+const salasanaNappi = document.querySelector("#salasananAsetus");
+const kulkuTunnisteNappi = document.querySelector("#keytagAsetus");
+const salasanaOsa = document.querySelector("#salasana-osa");
+const kulkuTunnisteOsa = document.querySelector("#kulkuTunniste-osa");
+
+if (salasanaNappi && salasanaOsa && kulkuTunnisteOsa) {
+  salasanaNappi.addEventListener("click", () => {
+    salasanaOsa.hidden = false;
+    kulkuTunnisteOsa.hidden = true;
+  })
+}
+if (kulkuTunnisteNappi && salasanaOsa && kulkuTunnisteOsa) {
+  kulkuTunnisteNappi.addEventListener("click", () => {
+    kulkuTunnisteOsa.hidden = false;
+    salasanaOsa.hidden = true;
+  })
+}
