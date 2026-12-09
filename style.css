@@ -149,6 +149,26 @@ p {
   text-align: baseline;
 }
 
+button[type="button"].ohjaaja-peruuta,
+button[type="submit"]#hyvaksy,
+button[type="button"]#peruuta-muokkaus {
+  border-radius: 10px;
+  color: black;
+  background-color: goldenrod;
+  border: 1px solid grey;
+  box-sizing: border-box;
+  font-size: 15px;
+  padding: 10px 15px;
+  margin: 4px;
+  width: 40%;
+}
+
+.nappi-joukko {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+}
+
 .side-wrapper {
   display: flex;
   flex-flow: column wrap;
@@ -205,6 +225,30 @@ p {
   justify-content: center;
 }
 
+button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  color: black;
+  background-color: beige;
+  border: 1px solid grey;
+  box-sizing: border-box;
+  font-size: 15px;
+  padding: 10px 15px;
+  width: 40%;
+  margin: 4px;
+}
+
+button:hover {
+  filter: brightness(0.9);
+}
+
+button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
 input[type="text"],
 input[type="password"],
 textarea {
@@ -218,20 +262,31 @@ textarea {
   width: 97%;
   margin: 4px;
 }
-
+.muokkaa-kayttajaa {
+  border-radius: 12px;
+  background-color: rgb(57, 115, 168);
+  color: black;
+  border: 1px solid grey;
+  width: 97%;
+}
+.muokkaa-ohjaajaa,
+.ohjaaja-poista{
+    border-radius: 10px;
+  color: black;
+  background-color: goldenrod;
+  border: 1px solid grey;
+  box-sizing: border-box;
+  font-size: 15px;
+  padding: 10px 15px;
+  margin: 4px;
+  width: 40%;
+}
 input[type="text"].kayttajatunnus,
 input[type="password"].salasana {
   width: 100%;
 }
 
-#hyvaksy {
-  display: flex;
-  justify-content: center;
-  align-self: center;
-  background-color: goldenrod;
-  border-radius: 6px;
-  width: 50%;
-}
+
 
 * {
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
@@ -291,10 +346,12 @@ a {
   flex: auto;
   padding: 10px;
 }
-.ohjaajat-otsikko{
+
+.ohjaajat-otsikko {
   padding: 5px;
   margin: 12px 4px;
 }
+
 .ohjaajat {
   background-color: rgb(160, 177, 160);
   border-radius: 10px;
@@ -386,6 +443,7 @@ dialog {
 .tila-palikka3 {
   border-radius: 0px 20px 20px 0px;
 }
+
 .paikalla {
   position: relative;
   background-color: greenyellow;
@@ -403,24 +461,28 @@ dialog {
   background-color: orange;
   z-index: 5;
 }
+
 .odottaa,
 .poissa,
 .paikalla {
   padding: 5px 15px;
-  
+
 }
 
 .henkilo-asetukset,
-.admin-kirjautuminen{
+.admin-kirjautuminen {
   width: 30vw;
   height: 24vh;
 }
-
+.logo{
+  margin-left: 2px;
+}
 button[type="button"]#salasananAsetus,
-button[type="button"]#keytagAsetus,
+button[type="button"]#kulkutunnisteAsetus,
 button[type="submit"]#tallenna-kulkutunniste,
 button[type="submit"]#tallenna,
-button[type="button"]#close-modal{
+button[type="button"]#close-modal,
+button[type="button"]#lue-kulkutunniste {
   border-radius: 10px;
   color: black;
   background-color: beige;

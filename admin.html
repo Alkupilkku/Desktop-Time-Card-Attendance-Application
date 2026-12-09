@@ -15,7 +15,7 @@
         <h1 class="otsikko"> Päivän läsnäolijat</h1>
       </div>
       <div class="loppu">
-        <button id="etusivu" class="block etusivu">Etusivu</a>
+        <button id="etusivu" class="block etusivu">Etusivu</button>
       </div>
     </header>
     <!--Tallenetut henkilöstöt  -->
@@ -45,7 +45,7 @@
               <h3>Kielet </h3>
               <h3>Ilmottautui </h3>
               <h3>Tila</h3>
-              <h3>UID</h3>
+              <h3>Muokkaa</h3>
               <div class="tyontekijat-admin">
               </div>
           </div>
@@ -55,12 +55,13 @@
         <!-- Tallenetut ohaajat -->
         <div class="block">
           <h3 class="ohjaajat-otsikko">Ohjaajat</h3>
+          <input type="hidden" class="muokattavat-ohjaajat" value="">
           <div class="ohjaajat">
           </div>
         </div>
         <div class="block lisaa-ohjaaja">
           <form class="ohjaaja-form">
-            <h3>Lisää Ohjaaja</h3>
+            <h3 class="lomake-otsikko">Lisää Ohjaaja</h3>
             <label for="nimi">Nimi</label>
             <br>
             <input type="text" id="nimi">
@@ -73,8 +74,11 @@
             <br>
             <input type="text" id="yhteystiedot">
             <br>
-            <button type="submit" id="hyvaksy">Lisää Ohjaaja</button>
-          </form>
+            <div class="nappi-joukko">
+            <button type="submit" id="hyvaksy">Tallenna</button>
+            <button type="button" class="ohjaaja-peruuta">Peruuta</button>
+          </div>
+        </form>
         </div>
       </div>
     </main>
