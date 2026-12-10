@@ -27,12 +27,14 @@
           <br>
           <input type="text" id="nimi" class="kayttajatunnus" placeholder="Käyttäjätunnus">
           <br>
-          <label for="salasana">Salasana</label>
+          <label for="salasana" >Salasana</label>
           <br>
-          <input type="password" id="salasana" class="salasana" placeholder="Salasana">
+          <input type="password" id="salasana" class="salasana" placeholder="Salasana" required>
           <br>
+          <div class="admin-kirjautumis-modaali-valinnat">
           <button id="laheta" type="button">Lähetä</button>
-          <button id="close-admin-modal" type="button">Sulje</button>
+          <button id="sulje-admin-modaali" type="button">Sulje</button>
+          </div>
         </form>
       </dialog>
     </header>
@@ -80,11 +82,11 @@
         <br>
         <label for="salasana">Aseta salasana</label>
         <br>
-        <input type="password" id="salasana" class="salasana" placeholder="Salasana" autocomplete="new-password">
+        <input type="password" id="salasana" class="salasana" placeholder="Salasana" autocomplete="new-password" required>
         <br>
         <label for="salasana2">Syötä salasana uudelleen</label>
         <br>
-        <input type="password" id="salasana2" class="salasana" placeholder="Salasana" autocomplete="new-password">
+        <input type="password" id="salasana2" class="salasana" placeholder="Salasana" autocomplete="new-password" required>
         <br>
         <button id="tallenna" type="submit">Tallenna salasana</button>
       </div>
@@ -94,7 +96,7 @@
         <br>
         <button id="tallenna-kulkutunniste" type="submit">Tallenna kulkutunniste</button>
       </div>
-      <button id="close-modal" type="button">Sulje</button>
+      <button id="sulje-henkilo-modaali" type="button">Sulje</button>
     </form>
   </dialog>
   <script src="script.js"></script>

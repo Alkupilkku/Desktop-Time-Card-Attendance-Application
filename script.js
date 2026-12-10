@@ -1,4 +1,3 @@
-
 const henkilo = document.getElementsByClassName("henkilo")
 const aika = document.querySelector(".aika")
 const paikalla = document.getElementsByClassName("paikalla")
@@ -8,32 +7,62 @@ const tyontekijat = document.getElementsByClassName("tyontekijat-wrapper")
 const tyontekijatAdmin = document.getElementsByClassName("tyontekijat-admin")
 const tyontekijaLisaa = document.getElementsByClassName("side-wrapper-admin")
 const ohjaajat = document.getElementsByClassName("ohjaajat")
-
 //listat
-const kieliLista = [
-  { id: "fi", nimi: "Suomi", flagURL: "https://flagcdn.com/w80/fi.png" },
-  { id: "de", nimi: "Saksa", flagURL: "https://flagcdn.com/w80/de.png" },
-  { id: "fr", nimi: "Ranska", flagURL: "https://flagcdn.com/w80/fr.png" },
-  { id: "jp", nimi: "Japani", flagURL: "https://flagcdn.com/w80/jp.png" },
-  { id: "ee", nimi: "Viro", flagURL: "https://flagcdn.com/w80/ee.png" },
-  { id: "dk", nimi: "Tanska", flagURL: "https://flagcdn.com/w80/dk.png" },
-  { id: "gr", nimi: "Kreikka", flagURL: "https://flagcdn.com/w80/gr.png" },
-  { id: "it", nimi: "Italia", flagURL: "https://flagcdn.com/w80/it.png" },
-  { id: "no", nimi: "Norja", flagURL: "https://flagcdn.com/w80/no.png" },
-  { id: "es", nimi: "Espanja", flagURL: "https://flagcdn.com/w80/es.png" },
-  { id: "gb", nimi: "Iso-Britannia", flagURL: "https://flagcdn.com/w80/gb.png" },
-  { id: "se", nimi: "Ruotsi", flagURL: "https://flagcdn.com/w80/se.png" },
-  { id: "us", nimi: "Yhdysvallat", flagURL: "https://flagcdn.com/w80/us.png" },
-  { id: "ca", nimi: "Kanada", flagURL: "https://flagcdn.com/w80/ca.png" },
-  { id: "au", nimi: "Australia", flagURL: "https://flagcdn.com/w80/au.png" },
-  { id: "nl", nimi: "Alankomaat", flagURL: "https://flagcdn.com/w80/nl.png" },
-  { id: "pl", nimi: "Puola", flagURL: "https://flagcdn.com/w80/pl.png" },
-  { id: "is", nimi: "Islanti", flagURL: "https://flagcdn.com/w80/is.png" },
-  { id: "pt", nimi: "Portugali", flagURL: "https://flagcdn.com/w80/pt.png" },
-  { id: "br", nimi: "Brasilia", flagURL: "https://flagcdn.com/w80/br.png" },
-  { id: "mx", nimi: "Meksiko", flagURL: "https://flagcdn.com/w80/mx.png" }
-];
 
+const kieliLista = [
+{ id: "nl", nimi: "Alankomaat", flagURL: "https://flagcdn.com/w80/nl.png" },
+  { id: "al", nimi: "Albania", flagURL: "https://flagcdn.com/w80/al.png" },
+  { id: "ad", nimi: "Andorra", flagURL: "https://flagcdn.com/w80/ad.png" },
+  { id: "au", nimi: "Australia", flagURL: "https://flagcdn.com/w80/au.png" },
+  { id: "be", nimi: "Belgia", flagURL: "https://flagcdn.com/w80/be.png" },
+  { id: "ba", nimi: "Bosnia ja Hertsegovina", flagURL: "https://flagcdn.com/w80/ba.png" },
+  { id: "br", nimi: "Brasilia", flagURL: "https://flagcdn.com/w80/br.png" },
+  { id: "bg", nimi: "Bulgaria", flagURL: "https://flagcdn.com/w80/bg.png" },
+  { id: "es", nimi: "Espanja", flagURL: "https://flagcdn.com/w80/es.png" },
+  { id: "ie", nimi: "Irlanti", flagURL: "https://flagcdn.com/w80/ie.png" },
+  { id: "is", nimi: "Islanti", flagURL: "https://flagcdn.com/w80/is.png" },
+  { id: "gb", nimi: "Iso-Britannia", flagURL: "https://flagcdn.com/w80/gb.png" },
+  { id: "it", nimi: "Italia", flagURL: "https://flagcdn.com/w80/it.png" },
+  { id: "at", nimi: "Itävalta", flagURL: "https://flagcdn.com/w80/at.png" },
+  { id: "jp", nimi: "Japani", flagURL: "https://flagcdn.com/w80/jp.png" },
+  { id: "ca", nimi: "Kanada", flagURL: "https://flagcdn.com/w80/ca.png" },
+  { id: "xk", nimi: "Kosovo", flagURL: "https://flagcdn.com/w80/xk.png" },
+  { id: "gr", nimi: "Kreikka", flagURL: "https://flagcdn.com/w80/gr.png" },
+  { id: "hr", nimi: "Kroatia", flagURL: "https://flagcdn.com/w80/hr.png" },
+  { id: "cy", nimi: "Kypros", flagURL: "https://flagcdn.com/w80/cy.png" },
+  { id: "lv", nimi: "Latvia", flagURL: "https://flagcdn.com/w80/lv.png" },
+  { id: "li", nimi: "Liechtenstein", flagURL: "https://flagcdn.com/w80/li.png" },
+  { id: "lt", nimi: "Liettua", flagURL: "https://flagcdn.com/w80/lt.png" },
+  { id: "lu", nimi: "Luxemburg", flagURL: "https://flagcdn.com/w80/lu.png" },
+  { id: "mt", nimi: "Malta", flagURL: "https://flagcdn.com/w80/mt.png" },
+  { id: "mx", nimi: "Meksiko", flagURL: "https://flagcdn.com/w80/mx.png" },
+  { id: "md", nimi: "Moldova", flagURL: "https://flagcdn.com/w80/md.png" },
+  { id: "mc", nimi: "Monaco", flagURL: "https://flagcdn.com/w80/mc.png" },
+  { id: "me", nimi: "Montenegro", flagURL: "https://flagcdn.com/w80/me.png" },
+  { id: "no", nimi: "Norja", flagURL: "https://flagcdn.com/w80/no.png" },
+  { id: "mk", nimi: "Pohjois-Makedonia", flagURL: "https://flagcdn.com/w80/mk.png" },
+  { id: "pt", nimi: "Portugali", flagURL: "https://flagcdn.com/w80/pt.png" },
+  { id: "pl", nimi: "Puola", flagURL: "https://flagcdn.com/w80/pl.png" },
+  { id: "fr", nimi: "Ranska", flagURL: "https://flagcdn.com/w80/fr.png" },
+  { id: "ro", nimi: "Romania", flagURL: "https://flagcdn.com/w80/ro.png" },
+  { id: "se", nimi: "Ruotsi", flagURL: "https://flagcdn.com/w80/se.png" },
+  { id: "de", nimi: "Saksa", flagURL: "https://flagcdn.com/w80/de.png" },
+  { id: "sm", nimi: "San Marino", flagURL: "https://flagcdn.com/w80/sm.png" },
+  { id: "rs", nimi: "Serbia", flagURL: "https://flagcdn.com/w80/rs.png" },
+  { id: "sk", nimi: "Slovakia", flagURL: "https://flagcdn.com/w80/sk.png" },
+  { id: "si", nimi: "Slovenia", flagURL: "https://flagcdn.com/w80/si.png" },
+  { id: "fi", nimi: "Suomi", flagURL: "https://flagcdn.com/w80/fi.png" },
+  { id: "ch", nimi: "Sveitsi", flagURL: "https://flagcdn.com/w80/ch.png" },
+  { id: "dk", nimi: "Tanska", flagURL: "https://flagcdn.com/w80/dk.png" },
+  { id: "cz", nimi: "Tšekki", flagURL: "https://flagcdn.com/w80/cz.png" },
+  { id: "ua", nimi: "Ukraina", flagURL: "https://flagcdn.com/w80/ua.png" },
+  { id: "hu", nimi: "Unkari", flagURL: "https://flagcdn.com/w80/hu.png" },
+  { id: "by", nimi: "Valko-Venäjä", flagURL: "https://flagcdn.com/w80/by.png" },
+  { id: "va", nimi: "Vatikaanivaltio", flagURL: "https://flagcdn.com/w80/va.png" },
+  { id: "ru", nimi: "Venäjä", flagURL: "https://flagcdn.com/w80/ru.png" },
+  { id: "ee", nimi: "Viro", flagURL: "https://flagcdn.com/w80/ee.png" },
+  { id: "us", nimi: "Yhdysvallat", flagURL: "https://flagcdn.com/w80/us.png" }
+];
 const henkilosto = [
   { id: "1", tuloAika: "", nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", UID: "" },
   { id: "2", tuloAika: "", nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", UID: "" },
@@ -46,7 +75,6 @@ const ohjaajatLista = [
   { id: "1", nimi: "Katri Kätevä", lisatiedot: "Paikalla 10:00-18:00", yhteystiedot: "" },
   { id: "2", nimi: "Seppo Selkeä", lisatiedot: "Paikalla 10:00-16:00", yhteystiedot: "" }
 ];
-
 //Kielien apufunktiot
 
 function valitseKieli(kieliId, annettuNimi) {
@@ -62,7 +90,6 @@ function valitseKieli(kieliId, annettuNimi) {
     tyontekija.kielet.push(kieliId)
   }
 }
-
 function saaLippu(kieliId, annettuNimi) {
   const tyontekija = henkilosto.find(henkilo => henkilo.nimi === annettuNimi);
   if (!tyontekija) {
@@ -76,55 +103,41 @@ function saaLippu(kieliId, annettuNimi) {
   const lippu = kieliTieto.flagURL
   const img = document.createElement('img')
   img.src = lippu;
-  img.width = 60;
-  img.height = 40;
   img.classList.add('logo');
-
   return img
-
 }
-
 //Sää osuus
 
 const apikey = "a2399daa59fab6bf54657e87f9cfb8ad";
 const city = "Helsinki";
-
 function loadWeather() {
   const xhr = new XMLHttpRequest();
-
   xhr.addEventListener('load', () => {
     let weatherHTML = '';
-
     if (xhr.status !== 200) {
       weatherHTML = `
-            <div class="desc">Could not load weather for ${city}.</div>
-        `;
+<div class="desc">Could not load weather for ${city}.</div>
+`;
     } else {
       const weather = JSON.parse(xhr.response);
       weatherHTML = `
-            <div class="temp">${weather.weather[0].main} ${Math.floor(weather.main.temp)}°C</div>
-            <div class="feel">${weather.name} · Ilmankosteus ${weather.main.humidity}%  · Tuuli ${weather.wind.speed} m/s</div>
-        `;
+<div class="temp">${weather.weather[0].main} ${Math.floor(weather.main.temp)}°C</div>
+<div class="feel">${weather.name} · Ilmankosteus ${weather.main.humidity}% · Tuuli ${weather.wind.speed} m/s</div>
+`;
     }
-
     const weather = document.getElementsByClassName("weather")
     if (weather.length > 0) {
       weather[0].innerHTML = weatherHTML;
     }
   });
-
   xhr.open('GET', `https://api.openweathermap.org/data/2.5/weather?q=${city},FI&appid=${apikey}&units=metric`);
   xhr.send();
-
 }
-
 loadWeather();
 setInterval(loadWeather, 10 * 60 * 1000);
-
-
 // Aika osio
-const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
+const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const tuntiMuotoilija = Intl.DateTimeFormat("fi-FI", {
   timeZone,
   timeStyle: 'medium'
@@ -133,7 +146,6 @@ const paivaMuotoilija = Intl.DateTimeFormat("fi-FI", {
   timeZone,
   dateStyle: 'full',
 });
-
 function paivitaKello() {
   const nyt = new Date();
   const nykyinenAika = tuntiMuotoilija.format(nyt);
@@ -148,31 +160,26 @@ if (aika) {
   paivitaKello();
   setInterval(paivitaKello, 1000);
 }
-
-
 //henkilö kortti etusivu
 
 const kortti = document.getElementsByClassName("henkilo-kortti");
-const nappiKiini = document.querySelector("#close-modal");
+const nappiKiini = document.querySelector("#sulje-henkilo-modaali");
 const dialogi = document.querySelector("#henkiloKortti-modaali");
-
 function henkiloKortit() {
   if (tyontekijat && tyontekijat.length > 0) {
     tyontekijat[0].innerHTML = "";
   }
-
   for (let i = 0; i < henkilosto.length; i++) {
     const henkiloLaatikko = document.createElement("button");
     henkiloLaatikko.type = "button";
     henkiloLaatikko.classList.add("henkilo-kortti", "henkiloKortti-modaali");
     henkiloLaatikko.innerHTML = `
-  <h3>${henkilosto[i].nimi}</h3>
-  <div class="liput"></div>
-  `
+<h3>${henkilosto[i].nimi}</h3>
+<div class="liput"></div>
+`
     const lippuSailio = henkiloLaatikko.querySelector(".liput")
     const henkilonKieli = henkilosto[i].kielet || [];
     const tyontekija = henkilosto[i].nimi;
-
     henkilonKieli.forEach((kieliId) => {
       const lippu = saaLippu(kieliId, tyontekija)
       if (lippu) {
@@ -194,8 +201,125 @@ if (dialogi && nappiKiini) {
   nappiKiini.addEventListener("click", () => dialogi.close());
 }
 
+//ohjaaja kortti testitoiminta
+
+function alustaOhjaajat() {
+  const sailio = document.querySelector(".ohjaajat");
+  if (!sailio) return;
+  const lomake = document.querySelector(".ohjaaja-form");
+  const onAdminLomake = Boolean(lomake);
+  let muokattavaOhjaajaId = "";
+  const nimiKentta = lomake ? lomake.querySelector("#nimi") : null;
+  const lisatiedotKentta = lomake ? lomake.querySelector("#lisatiedot") : null;
+  const yhteystiedotKentta = lomake ? lomake.querySelector("#yhteystiedot") : null;
+  const lahetysNappi = lomake ? lomake.querySelector("#hyvaksy") : null;
+  const peruutaNappi = lomake ? lomake.querySelector(".ohjaaja-peruuta") : null;
+  const ohjaajaLomakeOtsikko = lomake ? lomake.querySelector(".ohjaaja-lomake-otsikko") : null;
+  function nollaaOhjaajaLomake() {
+    if (!lomake) return;
+    muokattavaOhjaajaId = "";
+    lomake.reset();
+    if (ohjaajaLomakeOtsikko) ohjaajaLomakeOtsikko.textContent = "Lisää Ohjaaja";
+    if (lahetysNappi) lahetysNappi.textContent = "Tallenna";
+  }
+  function naytaOhjaajat() {
+    sailio.innerHTML = "";
+    ohjaajatLista.forEach((ohjaaja) => {
+      const kortti = document.createElement("div");
+      kortti.classList.add("ohjaaja-kortti");
+      const adminNapitHTML = onAdminLomake
+        ? `<div class="nappi-joukko">
+<button type="button" class="muokkaa-ohjaajaa">Muokkaa</button>
+<button type="button" class="ohjaaja-poista">Poista</button>
+</div>`
+        : "";
+      kortti.innerHTML = `
+<h3>${ohjaaja.nimi}</h3>
+<p>${ohjaaja.lisatiedot || ""}</p>
+<p>${ohjaaja.yhteystiedot || ""}</p>
+${adminNapitHTML}
+`;
+      if (onAdminLomake) {
+        const muokkaaBtn = kortti.querySelector(".muokkaa-ohjaajaa");
+        if (muokkaaBtn) {
+          muokkaaBtn.addEventListener("click", () => {
+            muokattavaOhjaajaId = ohjaaja.id;
+            if (nimiKentta) nimiKentta.value = ohjaaja.nimi || "";
+            if (lisatiedotKentta) lisatiedotKentta.value = ohjaaja.lisatiedot || "";
+            if (yhteystiedotKentta) yhteystiedotKentta.value = ohjaaja.yhteystiedot || "";
+            if (ohjaajaLomakeOtsikko) ohjaajaLomakeOtsikko.textContent = "Muokkaa Ohjaajaa";
+            if (lahetysNappi) lahetysNappi.textContent = "Tallenna muutokset";
+          });
+        }
+        const poistaNappi = kortti.querySelector(".ohjaaja-poista");
+        if (poistaNappi) {
+          poistaNappi.addEventListener("click", () => {
+            const indeksi = ohjaajatLista.findIndex((o) => o.id === ohjaaja.id);
+            if (indeksi !== -1) {
+              ohjaajatLista.splice(indeksi, 1);
+            }
+            if (muokattavaOhjaajaId === ohjaaja.id) {
+              nollaaOhjaajaLomake();
+            }
+            naytaOhjaajat();
+          });
+        }
+      }
+      sailio.appendChild(kortti);
+    });
+  }
+  if (lomake) {
+    if (peruutaNappi) {
+      peruutaNappi.addEventListener("click", () => {
+        nollaaOhjaajaLomake();
+      });
+    }
+    lomake.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nimi = nimiKentta ? nimiKentta.value.trim() : "";
+      const lisatiedot = lisatiedotKentta ? lisatiedotKentta.value.trim() : "";
+      const yhteystiedot = yhteystiedotKentta ? yhteystiedotKentta.value.trim() : "";
+      if (!nimi) return;
+      if (muokattavaOhjaajaId) {
+        const kohde = ohjaajatLista.find((ohjaaja) => ohjaaja.id === muokattavaOhjaajaId);
+        if (kohde) {
+          kohde.nimi = nimi;
+          kohde.lisatiedot = lisatiedot;
+          kohde.yhteystiedot = yhteystiedot;
+        }
+      } else {
+        const uusiId = String(
+          ohjaajatLista.reduce((max, o) => Math.max(max, Number(o.id) || 0), 0) + 1
+        );
+        ohjaajatLista.push({
+          id: uusiId,
+          nimi,
+          lisatiedot,
+          yhteystiedot
+        });
+      }
+      nollaaOhjaajaLomake();
+      naytaOhjaajat();
+    });
+  }
+  naytaOhjaajat();
+}
+alustaOhjaajat();
 //Henkilö tiedot admin puoli testaus
 let muokattavaHenkiloId = "";
+let tyontekijaLomakeOtsikko = null;
+let tyontekijaLomake = null;
+let peruutaNappi = null;
+let lahetysNappi = null;
+
+function nollaaTyontekijaLomake() {
+  if (!tyontekijaLomake) return;
+  muokattavaHenkiloId = "";
+  tyontekijaLomake.reset();
+  if (tyontekijaLomakeOtsikko) tyontekijaLomakeOtsikko.textContent = "Lisää Työntekijä";
+  if (lahetysNappi) lahetysNappi.textContent = "Tallenna";
+}
+
 function adminKayttajaLista() {
   if (tyontekijatAdmin && tyontekijatAdmin.length > 0) {
     tyontekijatAdmin[0].innerHTML = "";
@@ -205,23 +329,24 @@ function adminKayttajaLista() {
     const tamanHetkinenTila = henkilosto[i].tila;
     henkiloLaatikkoAdmin.classList.add("tyontekijat-admin");
     henkiloLaatikkoAdmin.innerHTML = `
-  <p>${henkilosto[i].nimi}</p>
-  <p class="liput"></p>
-  <p>${henkilosto[i].tuloAika}</p>
-  <div class="tila-kisko">
-  <span class="tila-palikka1">Paikalla</span>
-  <span class="tila-palikka2">Odottaa</span>
-  <span class="tila-palikka3">Poissa</span>
-  </div>
-  <button type="button" class="muokkaa-kayttajaa">Muokkaa</button>
-  `
+<p>${henkilosto[i].nimi}</p>
+<p class="liput"></p>
+<p>${henkilosto[i].tuloAika}</p>
+<div class="tila-kisko">
+<span class="tila-palikka1">Paikalla</span>
+<span class="tila-palikka2">Odottaa</span>
+<span class="tila-palikka3">Poissa</span>
+</div>
+<button type="button" class="muokkaa-kayttajaa">Muokkaa</button>
+`
     const kayttajaMuokkaus = henkiloLaatikkoAdmin.querySelector(".muokkaa-kayttajaa");
-    const nimiKentta = henkiloLaatikkoAdmin.querySelector("#nimi");
     if (kayttajaMuokkaus) {
       kayttajaMuokkaus.addEventListener("click", function () {
-        muokattavaOhjaajaId = henkilosto[i].id;
-        if (nimiKentta) nimiKentta.value = muokattavaHenkiloId.nimi || "";
-        if (lomakeOtsikko) lomakeOtsikko.textContent = "Muokkaa työntekijää";
+        muokattavaHenkiloId = henkilosto[i].id;
+          const nimiKentta = tyontekijaLomake.querySelector("#nimi");
+        if (nimiKentta) nimiKentta.value = henkilosto[i].nimi || "";
+
+        if (tyontekijaLomakeOtsikko) tyontekijaLomakeOtsikko.textContent = "Muokkaa työntekijää";
         if (lahetysNappi) lahetysNappi.textContent = "Tallenna muutokset";
       });
     }
@@ -249,198 +374,74 @@ function adminKayttajaLista() {
     const lippuSailio = henkiloLaatikkoAdmin.querySelector(".liput")
     const henkilonKieli = henkilosto[i].kielet || [];
     const tyontekija = henkilosto[i].nimi;
-
     henkilonKieli.forEach((kieliId) => {
       const lippu = saaLippu(kieliId, tyontekija)
       if (lippu) {
         lippuSailio.appendChild(lippu)
       }
     });
-
     if (tyontekijatAdmin[0]) {
       tyontekijatAdmin[0].appendChild(henkiloLaatikkoAdmin)
     }
   }
 }
 adminKayttajaLista();
-
-
-//ohjaaja kortti testitoiminta
-
-function alustaOhjaajat() {
-  const sailio = document.querySelector(".ohjaajat");
-  if (!sailio) return;
-
-  const lomake = document.querySelector(".ohjaaja-form");
-  const onAdminLomake = Boolean(lomake);
-
-  let muokattavaOhjaajaId = "";
-
-  const nimiKentta = lomake ? lomake.querySelector("#nimi") : null;
-  const lisatiedotKentta = lomake ? lomake.querySelector("#lisatiedot") : null;
-  const yhteystiedotKentta = lomake ? lomake.querySelector("#yhteystiedot") : null;
-  const lahetysNappi = lomake ? lomake.querySelector("#hyvaksy") : null;
-  const peruutaNappi = lomake ? lomake.querySelector(".ohjaaja-peruuta") : null;
-  const lomakeOtsikko = lomake ? lomake.querySelector(".lomake-otsikko") : null;
-
-  function nollaaLomake() {
-    if (!lomake) return;
-    muokattavaOhjaajaId = "";
-    lomake.reset();
-    if (lomakeOtsikko) lomakeOtsikko.textContent = "Lisää Ohjaaja";
-    if (lahetysNappi) lahetysNappi.textContent = "Tallenna";
-  }
-
-  function naytaOhjaajat() {
-    sailio.innerHTML = "";
-
-    ohjaajatLista.forEach((ohjaaja) => {
-      const kortti = document.createElement("div");
-      kortti.classList.add("ohjaaja-kortti");
-
-      const adminNapitHTML = onAdminLomake
-        ? `<div class="nappi-joukko">
-          <button type="button" class="muokkaa-ohjaajaa">Muokkaa</button>
-          <button type="button" class="ohjaaja-poista">Poista</button>
-        </div>`
-        : "";
-
-      kortti.innerHTML = `
-        <h3>${ohjaaja.nimi}</h3>
-        <p>${ohjaaja.lisatiedot || ""}</p>
-        <p>${ohjaaja.yhteystiedot || ""}</p>
-        ${adminNapitHTML}
-      `;
-
-      if (onAdminLomake) {
-        const muokkaaBtn = kortti.querySelector(".muokkaa-ohjaajaa");
-        if (muokkaaBtn) {
-          muokkaaBtn.addEventListener("click", () => {
-            muokattavaOhjaajaId = ohjaaja.id;
-            if (nimiKentta) nimiKentta.value = ohjaaja.nimi || "";
-            if (lisatiedotKentta) lisatiedotKentta.value = ohjaaja.lisatiedot || "";
-            if (yhteystiedotKentta) yhteystiedotKentta.value = ohjaaja.yhteystiedot || "";
-            if (lomakeOtsikko) lomakeOtsikko.textContent = "Muokkaa Ohjaajaa";
-            if (lahetysNappi) lahetysNappi.textContent = "Tallenna muutokset";
-          });
-        }
-
-        const poistaNappi = kortti.querySelector(".ohjaaja-poista");
-        if (poistaNappi) {
-          poistaNappi.addEventListener("click", () => {
-            const indeksi = ohjaajatLista.findIndex((o) => o.id === ohjaaja.id);
-            if (indeksi !== -1) {
-              ohjaajatLista.splice(indeksi, 1);
-            }
-
-            if (muokattavaOhjaajaId === ohjaaja.id) {
-              nollaaLomake();
-            }
-
-            naytaOhjaajat();
-          });
-        }
-      }
-
-      sailio.appendChild(kortti);
-    });
-  }
-
-  if (lomake) {
-    if (peruutaNappi) {
-      peruutaNappi.addEventListener("click", () => {
-        nollaaLomake();
-      });
-    }
-
-    lomake.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const nimi = nimiKentta ? nimiKentta.value.trim() : "";
-      const lisatiedot = lisatiedotKentta ? lisatiedotKentta.value.trim() : "";
-      const yhteystiedot = yhteystiedotKentta ? yhteystiedotKentta.value.trim() : "";
-
-      if (!nimi) return;
-
-      if (muokattavaOhjaajaId) {
-        const kohde = ohjaajatLista.find((o) => o.id === muokattavaOhjaajaId);
-        if (kohde) {
-          kohde.nimi = nimi;
-          kohde.lisatiedot = lisatiedot;
-          kohde.yhteystiedot = yhteystiedot;
-        }
-      } else {
-        const uusiId = String(
-          ohjaajatLista.reduce((max, o) => Math.max(max, Number(o.id) || 0), 0) + 1
-        );
-        ohjaajatLista.push({
-          id: uusiId,
-          nimi,
-          lisatiedot,
-          yhteystiedot
-        });
-      }
-
-      nollaaLomake();
-      naytaOhjaajat();
-    });
-  }
-
-  naytaOhjaajat();
-}
-
-alustaOhjaajat();
-
 //Dynaaminen työntekijän lisäys lomake kielilistaa varten
 
 const dropdown = kieliLista.map((kieli) => `<option value=${kieli.id}>${kieli.nimi}</option>`).join("")
 const forms = document.createElement("div");
 forms.classList.add("block", "tyontekija-form");
 forms.innerHTML = `
- <form class="tyontekija-form">
-  <h3 class="lomake-otsikko">Lisää Työntekijä</h3>
-  <label for="nimi">Nimi</label>
-  <br>
-  <input type="text" id="nimi"></input>
-  <br>
-  <label for="kielet">Kielet</label> 
-  <br>
-  <select id="kielet" multiple size="1">
-  ${dropdown}
-  </select>
-  <br>
-  <label>Kulkutunniste</label>
-  <button type="button" id="lue-kulkutunniste">Liitä kulkutunniste</button>
-  <p id="nfc-tila"></p>
-  <div class="nappi-joukko">
-  <button type="submit" id="hyvaksy">Lisää Työntekijä</button>
-  <button type="button" id="peruuta-muokkaus">Peruuta</button>
-  </div>
-  </form>
+<form class="tyontekija-form">
+<h3 class="tyontekija-lomake-otsikko">Lisää Työntekijä</h3>
+<label for="nimi">Nimi</label>
+<br>
+<input type="text" id="nimi"></input>
+<br>
+<label for="kielet">Kielet</label>
+<br>
+<select id="kielet" multiple size="1">
+${dropdown}
+</select>
+<br>
+<label>Kulkutunniste</label>
+<button type="button" id="lue-kulkutunniste">Liitä kulkutunniste</button>
+<p id="nfc-tila"></p>
+<div class="nappi-joukko">
+<button type="submit" id="hyvaksy">Lisää Työntekijä</button>
+<button type="button" id="peruuta-muokkaus">Peruuta</button>
+</div>
+</form>
 `
 if (forms && tyontekijaLisaa[0]) {
   tyontekijaLisaa[0].appendChild(forms)
 }
-const form = forms.querySelector('.tyontekija-form');
-const lomakeOtsikko = form.querySelector(".lomake-otsikko");
-const lahetysNappi = form.querySelector("#hyvaksy");
-const peruutaNappi = form.querySelector("#peruuta-muokkaus");
-const nfcNappi = form.querySelector("#lue-kulkutunniste");
-const nfcTila = form.querySelector("#nfc-tila");
+tyontekijaLomake = forms.querySelector('.tyontekija-form');
+tyontekijaLomakeOtsikko = tyontekijaLomake ? tyontekijaLomake.querySelector(".tyontekija-lomake-otsikko"): null;
+lahetysNappi = tyontekijaLomake ? tyontekijaLomake.querySelector("#hyvaksy"): null;
+peruutaNappi = tyontekijaLomake ? tyontekijaLomake.querySelector("#peruuta-muokkaus"): null;
+const nfcNappi = tyontekijaLomake ? tyontekijaLomake.querySelector("#lue-kulkutunniste"): null;
+const nfcTila = tyontekijaLomake ? tyontekijaLomake.querySelector("#nfc-tila") : null;
+
+if(peruutaNappi){
+  peruutaNappi.addEventListener("click", nollaaTyontekijaLomake);
+}
 let tunnisteenLiittaminen = false;
-if(nfcNappi){
+if (nfcNappi) {
   nfcNappi.addEventListener("click", function () {
     tunnisteenLiittaminen = true;
-    nfcTila.textContent = "Odota, luetaan kulkutunnistetta..."
+    nfcTila.textContent = "Odota, luetaan kulkutunnistetta...";
+    setTimeout(() => {
+      nfcTila.textContent = "Lukeminen ei onnistunut koita uudelleen";
+    }, 5000)
   })
 }
-if (form) {
-  form.addEventListener("submit", function (event) {
+if (tyontekijaLomake) {
+  tyontekijaLomake.addEventListener("submit", function (event) {
     event.preventDefault()
-    const nimi = form.querySelector('#nimi');
-    const kielet = form.querySelector('#kielet');
-    const kulkutunniste = form.querySelector("#kulkutunniste");
-
+    const nimi = tyontekijaLomake.querySelector('#nimi');
+    const kielet = tyontekijaLomake.querySelector('#kielet');
+    const kulkutunniste = tyontekijaLomake.querySelector("#kulkutunniste");
     const nimiArvo = nimi ? nimi.value.trim() : "";
     const kulkutunnisteArvo = kulkutunniste ? kulkutunniste.value.trim() : "";
     const kieliValinnat = kielet ? [...kielet.selectedOptions].map((kieli) => kieli.value) : [];
@@ -468,13 +469,10 @@ if (form) {
       henkilosto.push(henkilo)
     }
     henkiloKortit();
-    if (typeof adminKayttajaLista === "function") {
-      adminKayttajaLista();
-    }
-    form.reset();
+    adminKayttajaLista();
+    nollaaTyontekijaLomake();
   });
 }
-
 
 //Keytagin lukijan testaus
 const muuntamatonId = "12:34:56:78:2b:12:fa";
@@ -491,23 +489,22 @@ if (kulkutunnisteLisaa) {
 
 const openBtn = document.querySelector("#open-admin-modal");
 const dialog = document.querySelector("#kirjautumis-dialog");
-const closeBtn = document.querySelector("#close-admin-modal");
+const closeBtn = document.querySelector("#sulje-admin-modaali");
 const laheta = document.querySelector("#laheta");
 const etusivu = document.querySelector("#etusivu");
+
 
 if (dialog) {
   openBtn.addEventListener("click", () => dialog.showModal());
   closeBtn.addEventListener("click", () => dialog.close());
-
   laheta.addEventListener("click", () => window.location.href = "admin.html");
 }
+
 if (etusivu) {
   etusivu.addEventListener("click", () => window.location.href = "index.html");
 }
 
-
 //henkilökortti modaali ja sen toiminnot
-
 const salasanaNappi = document.querySelector("#salasananAsetus");
 const kulkutunnisteNappi = document.querySelector("#kulkutunnisteAsetus");
 const salasanaOsa = document.querySelector("#salasana-osa");
@@ -520,6 +517,7 @@ if (salasanaNappi && salasanaOsa && kulkutunnisteOsa) {
     kulkutunnisteOsa.hidden = true;
   })
 }
+
 if (kulkutunnisteNappi && salasanaOsa && kulkutunnisteOsa) {
   kulkutunnisteNappi.addEventListener("click", () => {
     kulkutunnisteOsa.hidden = false;
