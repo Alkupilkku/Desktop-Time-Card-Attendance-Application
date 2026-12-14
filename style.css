@@ -472,7 +472,8 @@ dialog {
 }
 
 .henkilo-asetukset,
-.admin-kirjautuminen {
+.admin-kirjautuminen,
+.salasana-admin-lisays {
   position: relative;
   width: 28vw;
   height: 23vh;

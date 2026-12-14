@@ -1,16 +1,44 @@
-const henkilo = document.getElementsByClassName("henkilo")
-const aika = document.querySelector(".aika")
-const paikalla = document.getElementsByClassName("paikalla")
-const poissa = document.getElementsByClassName("poissa")
-const odottaa = document.getElementsByClassName("odottaa")
-const tyontekijat = document.getElementsByClassName("tyontekijat-wrapper")
-const tyontekijatAdmin = document.getElementsByClassName("tyontekijat-admin")
-const tyontekijaLisaa = document.getElementsByClassName("side-wrapper-admin")
-const ohjaajat = document.getElementsByClassName("ohjaajat")
+const henkilo = document.getElementsByClassName("henkilo");
+const aika = document.querySelector(".aika");
+const paikalla = document.getElementsByClassName("paikalla");
+const poissa = document.getElementsByClassName("poissa");
+const odottaa = document.getElementsByClassName("odottaa");
+const tyontekijat = document.getElementsByClassName("tyontekijat-wrapper");
+const tyontekijatAdmin = document.getElementsByClassName("tyontekijat-admin");
+const tyontekijaLisaa = document.getElementsByClassName("side-wrapper-admin");
+const ohjaajat = document.getElementsByClassName("ohjaajat");
+const kirjautumisOsa = document.querySelector("#kirjautumis-osa");
+const salasanaNappi = document.querySelector("#salasananAsetus");
+const kulkutunnisteNappi = document.querySelector("#kulkutunnisteAsetus");
+const salasanaOsa = document.querySelector("#salasana-osa");
+const kulkutunnisteOsa = document.querySelector("#kulkutunniste-osa");
+const tallennaKulkutunniste = document.querySelector("#tallenna-kulkutunniste");
+const henkiloKirjautumisSalasana = document.querySelector("#henkilo-kirjautumis-salasana");
+const kirjautumisModaaliAsetukset = document.querySelector(".kirjautumis-asetus-osa");
+const henkiloModaaliOtsikko = document.querySelector("#henkilo-modaali-otsikko");
+const sisaanKirjautuminen = document.querySelector("#kirjautuminen-henkilo");
+const kirjautumisVirhe = document.querySelector("#henkilo-kirjautumis-virhe");
+const dialogiAdminPuoli = document.querySelector(".salasana-admin-lisays");
+const salasanaTyontekijaAdmin = document.querySelector("#salasana-tyontekija-admin");
+const salasanaTyontekijaAdmin2 = document.querySelector("#salasana-tyontekija-admin2");
+const dialogiAdminPuoliSalasana = document.querySelector("#salasana-adminPuoli-osa");
+
+const tyontekijaSalasanaPeruuta = document.querySelector(".tyontekija-peruuta");
+const tallennaSalasana = document.querySelector("#tallenna-salasana");
+const tallennaSalasanaAdminPuoli = document.querySelector("#tallenna-salasana-tyontekija");
+const kortti = document.getElementsByClassName("henkilo-kortti");
+const nappiKiini = document.querySelector("#sulje-henkilo-modaali");
+const dialogi = document.querySelector("#henkiloKortti-modaali");
+
+const openBtn = document.querySelector("#open-admin-modal");
+const dialog = document.querySelector("#kirjautumis-dialog");
+const closeBtn = document.querySelector("#sulje-admin-modaali");
+const laheta = document.querySelector("#laheta");
+const etusivu = document.querySelector("#etusivu");
 //listat
 
 const kieliLista = [
-{ id: "nl", nimi: "Alankomaat", flagURL: "https://flagcdn.com/w80/nl.png" },
+  { id: "nl", nimi: "Alankomaat", flagURL: "https://flagcdn.com/w80/nl.png" },
   { id: "al", nimi: "Albania", flagURL: "https://flagcdn.com/w80/al.png" },
   { id: "ad", nimi: "Andorra", flagURL: "https://flagcdn.com/w80/ad.png" },
   { id: "au", nimi: "Australia", flagURL: "https://flagcdn.com/w80/au.png" },
@@ -64,12 +92,12 @@ const kieliLista = [
   { id: "us", nimi: "Yhdysvallat", flagURL: "https://flagcdn.com/w80/us.png" }
 ];
 const henkilosto = [
-  { id: "1", tuloAika: "", nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", UID: "" },
-  { id: "2", tuloAika: "", nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", UID: "" },
-  { id: "3", tuloAika: "", nimi: "Heimo Häikäsevä", kielet: [], tila: "odottaa", UID: "" },
-  { id: "4", tuloAika: "", nimi: "Laura Loistava", kielet: [], tila: "paikalla", UID: "" },
-  { id: "5", tuloAika: "", nimi: "Tanja Taitava", kielet: [], tila: "paikalla", UID: "" },
-  { id: "6", tuloAika: "", nimi: "Repe Reipas", kielet: [], tila: "poissa", UID: "" }
+  { id: "1", tuloAika: "", nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", UID: "", salasana: "123" },
+  { id: "2", tuloAika: "", nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", UID: "", salasana: "123" },
+  { id: "3", tuloAika: "", nimi: "Heimo Häikäsevä", kielet: [], tila: "odottaa", UID: "", salasana: "123" },
+  { id: "4", tuloAika: "", nimi: "Laura Loistava", kielet: [], tila: "paikalla", UID: "", salasana: "123" },
+  { id: "5", tuloAika: "", nimi: "Tanja Taitava", kielet: [], tila: "paikalla", UID: "", salasana: "123" },
+  { id: "6", tuloAika: "", nimi: "Repe Reipas", kielet: [], tila: "poissa", UID: "", salasana: "123" }
 ];
 const ohjaajatLista = [
   { id: "1", nimi: "Katri Kätevä", lisatiedot: "Paikalla 10:00-18:00", yhteystiedot: "" },
@@ -161,10 +189,22 @@ if (aika) {
   setInterval(paivitaKello, 1000);
 }
 //henkilö kortti etusivu
+let valittuHenkiloId = null;
 
-const kortti = document.getElementsByClassName("henkilo-kortti");
-const nappiKiini = document.querySelector("#sulje-henkilo-modaali");
-const dialogi = document.querySelector("#henkiloKortti-modaali");
+function avaaHenkiloModaali(henkilo) {
+  valittuHenkiloId = henkilo.id;
+  henkiloModaaliOtsikko.textContent = `Kirjaudu sisään ${henkilo.nimi}`;
+  henkiloKirjautumisSalasana.value = "";
+  kirjautumisVirhe.textContent = "";
+  kirjautumisOsa.hidden = false;
+  kirjautumisModaaliAsetukset.hidden = true;
+  salasanaOsa.hidden = true;
+  kulkutunnisteOsa.hidden = true;
+  if (dialogi) {
+    dialogi.showModal();
+  }
+}
+
 function henkiloKortit() {
   if (tyontekijat && tyontekijat.length > 0) {
     tyontekijat[0].innerHTML = "";
@@ -177,6 +217,11 @@ function henkiloKortit() {
 <h3>${henkilosto[i].nimi}</h3>
 <div class="liput"></div>
 `
+    henkiloLaatikko.addEventListener("click", () => {
+      if (dialogi) {
+        avaaHenkiloModaali(henkilo);
+      }
+    })
     const lippuSailio = henkiloLaatikko.querySelector(".liput")
     const henkilonKieli = henkilosto[i].kielet || [];
     const tyontekija = henkilosto[i].nimi;
@@ -186,21 +231,51 @@ function henkiloKortit() {
         lippuSailio.appendChild(lippu)
       }
     });
-    henkiloLaatikko.addEventListener("click", () => {
-      if (dialogi) {
-        dialogi.showModal();
-      }
-    });
     if (tyontekijat[0]) {
       tyontekijat[0].appendChild(henkiloLaatikko)
     }
   }
 }
-henkiloKortit();
-if (dialogi && nappiKiini) {
-  nappiKiini.addEventListener("click", () => dialogi.close());
+if (sisaanKirjautuminen) {
+  sisaanKirjautuminen.addEventListener("click", () => {
+    const henkilo = henkilosto.find((henkilo) => henkilo.id == valittuHenkiloId);
+    if (!henkilo) {
+      return;
+    }
+    if (!henkilo.salasana || henkiloKirjautumisSalasana.value == henkilo.salasana) {
+      kirjautumisModaaliAsetukset.hidden = false;
+      kirjautumisOsa.hidden = true;
+    } else {
+      kirjautumisVirhe.textContent = "Väärä salasana"
+    }
+  });
+  if (tallennaSalasana) {
+    tallennaSalasana.addEventListener("click", () => {
+      const henkilo = henkilosto.find((henkilo) => henkilo.id === valittuHenkiloId);
+      if (!henkilo) {
+        return;
+      }
+      const salasanaTallennus = document.querySelector("#salasana");
+      const salasanaTallennus2 = document.querySelector("#salasana2");
+      if (!salasanaTallennus || !salasanaTallennus2) return;
+      if (!salasanaTallennus || salasanaTallennus.value !== salasanaTallennus2.value) {
+        alert("Salasanat eivät täsmää!");
+        return;
+      }
+      henkilo.salasana = salasanaTallennus.value;
+      salasanaTallennus.value = "";
+      salasanaTallennus2.value = "";
+      dialogi.close();
+    })
+  }
+  henkiloKortit();
+  if (dialogi && nappiKiini) {
+    nappiKiini.addEventListener("click", () => {
+      valittuHenkiloId = null;
+      dialogi.close()
+    });
+  }
 }
-
 //ohjaaja kortti testitoiminta
 
 function alustaOhjaajat() {
@@ -289,7 +364,7 @@ ${adminNapitHTML}
         }
       } else {
         const uusiId = String(
-          ohjaajatLista.reduce((max, o) => Math.max(max, Number(o.id) || 0), 0) + 1
+          ohjaajatLista.reduce((max, ohjaaja) => Math.max(max, Number(ohjaaja.id) || 0), 0) + 1
         );
         ohjaajatLista.push({
           id: uusiId,
@@ -311,13 +386,18 @@ let tyontekijaLomakeOtsikko = null;
 let tyontekijaLomake = null;
 let peruutaNappi = null;
 let lahetysNappi = null;
+let salasanaTyontekijaNappi = null;
+let luonnosSalasana = "";
 
 function nollaaTyontekijaLomake() {
-  if (!tyontekijaLomake) return;
+  if (!tyontekijaLomake) {
+    return;
+  }
   muokattavaHenkiloId = "";
   tyontekijaLomake.reset();
   if (tyontekijaLomakeOtsikko) tyontekijaLomakeOtsikko.textContent = "Lisää Työntekijä";
-  if (lahetysNappi) lahetysNappi.textContent = "Tallenna";
+  if (lahetysNappi) lahetysNappi.textContent = "Tallenna työntekijä";
+  if (salasanaTyontekijaNappi) salasanaTyontekijaNappi.textContent = "Lisää salasana";
 }
 
 function adminKayttajaLista() {
@@ -343,11 +423,12 @@ function adminKayttajaLista() {
     if (kayttajaMuokkaus) {
       kayttajaMuokkaus.addEventListener("click", function () {
         muokattavaHenkiloId = henkilosto[i].id;
-          const nimiKentta = tyontekijaLomake.querySelector("#nimi");
+        const nimiKentta = tyontekijaLomake.querySelector("#nimi");
         if (nimiKentta) nimiKentta.value = henkilosto[i].nimi || "";
 
         if (tyontekijaLomakeOtsikko) tyontekijaLomakeOtsikko.textContent = "Muokkaa työntekijää";
         if (lahetysNappi) lahetysNappi.textContent = "Tallenna muutokset";
+        if (salasanaTyontekijaNappi) salasanaTyontekijaNappi.textContent = "Muokkaa salasanaa";
       });
     }
     const palikka1 = henkiloLaatikkoAdmin.querySelector(".tila-palikka1");
@@ -404,9 +485,11 @@ forms.innerHTML = `
 ${dropdown}
 </select>
 <br>
-<label>Kulkutunniste</label>
+<div class="nappi-joukko">
 <button type="button" id="lue-kulkutunniste">Liitä kulkutunniste</button>
 <p id="nfc-tila"></p>
+<button type="button" id="lisaa-salasana">Lisää salasana</button>
+</div>
 <div class="nappi-joukko">
 <button type="submit" id="hyvaksy">Lisää Työntekijä</button>
 <button type="button" id="peruuta-muokkaus">Peruuta</button>
@@ -417,13 +500,69 @@ if (forms && tyontekijaLisaa[0]) {
   tyontekijaLisaa[0].appendChild(forms)
 }
 tyontekijaLomake = forms.querySelector('.tyontekija-form');
-tyontekijaLomakeOtsikko = tyontekijaLomake ? tyontekijaLomake.querySelector(".tyontekija-lomake-otsikko"): null;
-lahetysNappi = tyontekijaLomake ? tyontekijaLomake.querySelector("#hyvaksy"): null;
-peruutaNappi = tyontekijaLomake ? tyontekijaLomake.querySelector("#peruuta-muokkaus"): null;
-const nfcNappi = tyontekijaLomake ? tyontekijaLomake.querySelector("#lue-kulkutunniste"): null;
+tyontekijaLomakeOtsikko = tyontekijaLomake ? tyontekijaLomake.querySelector(".tyontekija-lomake-otsikko") : null;
+lahetysNappi = tyontekijaLomake ? tyontekijaLomake.querySelector("#hyvaksy") : null;
+peruutaNappi = tyontekijaLomake ? tyontekijaLomake.querySelector("#peruuta-muokkaus") : null;
+const nfcNappi = tyontekijaLomake ? tyontekijaLomake.querySelector("#lue-kulkutunniste") : null;
 const nfcTila = tyontekijaLomake ? tyontekijaLomake.querySelector("#nfc-tila") : null;
+salasanaTyontekijaNappi = tyontekijaLomake.querySelector("#lisaa-salasana");
 
-if(peruutaNappi){
+function suljeAdminSalasanaModaali(tyhjennaLuonnos = false) {
+  if (tyhjennaLuonnos) {
+    luonnosSalasana = "";
+  }
+  if (salasanaTyontekijaAdmin) salasanaTyontekijaAdmin.value = "";
+  if (salasanaTyontekijaAdmin2) salasanaTyontekijaAdmin2.value = "";
+  if (dialogiAdminPuoliSalasana) dialogiAdminPuoliSalasana.hidden = true;
+  if (dialogiAdminPuoli && typeof dialogiAdminPuoli.close === "function") {
+    dialogiAdminPuoli.close();
+  }
+}
+if (salasanaTyontekijaNappi) {
+  salasanaTyontekijaNappi.addEventListener("click", () => {
+    if (!dialogiAdminPuoli) {
+      return;
+    }
+    const kohdeHenkilo = muokattavaHenkiloId ?
+      henkilosto.find((henkilo) => String(henkilo.id) === String(muokattavaHenkiloId))
+      : null;
+    const alkuSalasana = luonnosSalasana || (kohdeHenkilo ? kohdeHenkilo.salasana || "" : "");
+    if (dialogiAdminPuoliSalasana) dialogiAdminPuoliSalasana.hidden = false;
+    if (salasanaTyontekijaAdmin) salasanaTyontekijaAdmin.value = alkuSalasana;
+    if (salasanaTyontekijaAdmin) salasanaTyontekijaAdmin2.value = alkuSalasana;
+    dialogiAdminPuoli.showModal();
+  })
+}
+if (tyontekijaSalasanaPeruuta) {
+  tyontekijaSalasanaPeruuta.addEventListener("click", () => {
+    suljeAdminSalasanaModaali(false);
+  })
+}
+if (tallennaSalasanaAdminPuoli) {
+  tallennaSalasanaAdminPuoli.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (!salasanaTyontekijaAdmin || !salasanaTyontekijaAdmin2) return;
+    const salasana = salasanaTyontekijaAdmin.value;
+    const salasana2 = salasanaTyontekijaAdmin2.value;
+    if (!salasana || salasana !== salasana2) {
+      alert("Salasanat eivät täsmää!");
+      return;
+    }
+    luonnosSalasana = salasana;
+    if (muokattavaHenkiloId) {
+      const kohdeHenkilo = henkilosto.find((henkilo) => String(henkilo.id) === String(muokattavaHenkiloId))
+      if (kohdeHenkilo) {
+        kohdeHenkilo.salasana = salasana;
+      }
+    }
+    if (salasanaTyontekijaNappi) {
+      salasanaTyontekijaNappi.textContent = "Salasana asetettu";
+    }
+    suljeAdminSalasanaModaali(false);
+  });
+}
+
+if (peruutaNappi) {
   peruutaNappi.addEventListener("click", nollaaTyontekijaLomake);
 }
 let tunnisteenLiittaminen = false;
@@ -475,7 +614,7 @@ if (tyontekijaLomake) {
 }
 
 //Keytagin lukijan testaus
-const muuntamatonId = "12:34:56:78:2b:12:fa";
+const muuntamatonId = "";
 const leimakortinId = muuntamatonId.toUpperCase();
 const kulkutunnisteLisaa = document.querySelector("#kulkutunnisteAsetus");
 if (kulkutunnisteLisaa) {
@@ -486,13 +625,6 @@ if (kulkutunnisteLisaa) {
 //strict regex for desfire ^04[0-9A-F]{12}$ less strict ^[0-9A-F]{14}$
 
 //admin kirjautuminen
-
-const openBtn = document.querySelector("#open-admin-modal");
-const dialog = document.querySelector("#kirjautumis-dialog");
-const closeBtn = document.querySelector("#sulje-admin-modaali");
-const laheta = document.querySelector("#laheta");
-const etusivu = document.querySelector("#etusivu");
-
 
 if (dialog) {
   openBtn.addEventListener("click", () => dialog.showModal());
@@ -505,11 +637,6 @@ if (etusivu) {
 }
 
 //henkilökortti modaali ja sen toiminnot
-const salasanaNappi = document.querySelector("#salasananAsetus");
-const kulkutunnisteNappi = document.querySelector("#kulkutunnisteAsetus");
-const salasanaOsa = document.querySelector("#salasana-osa");
-const kulkutunnisteOsa = document.querySelector("#kulkutunniste-osa");
-const tallennaKulkutunniste = document.querySelector("#tallenna-kulkutunniste")
 
 if (salasanaNappi && salasanaOsa && kulkutunnisteOsa) {
   salasanaNappi.addEventListener("click", () => {
