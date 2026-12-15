@@ -2,7 +2,7 @@
 // Käyttö: npm run luo-admin -- <kayttajatunnus> <salasana>
 require("dotenv").config();
 const bcrypt = require("bcryptjs");
-const db = require("../database");
+const db = require("./database");
 
 const [kayttajatunnus, salasana] = process.argv.slice(2);
 if (!kayttajatunnus || !salasana) {

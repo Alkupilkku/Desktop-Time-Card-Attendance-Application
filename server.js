@@ -39,8 +39,6 @@ function virhe(res, status, viesti) {
 
 // ---------------------------------------------------------------------------
 // Live-päivitykset dashboardille (Server-Sent Events)
-// Frontend: const es = new EventSource('/api/tapahtumat');
-//           es.addEventListener('leimaus', e => { ...JSON.parse(e.data)... });
 // ---------------------------------------------------------------------------
 const kuuntelijat = new Set();
 

@@ -6,7 +6,8 @@
   "scripts": {
     "server": "node server.js",
     "start": "electron .",
-    "postinstall": "electron-builder install-app-deps"
+    "postinstall": "electron-builder install-app-deps",
+    "luo-admin": "node luo-admin.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
