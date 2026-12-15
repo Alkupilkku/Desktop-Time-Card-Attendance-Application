@@ -14,7 +14,7 @@
   <div class="main-wrapper">
     <header class="ylin-container">
       <div class="leimakortti">
-        <h1 class="otsikko">Leimakortti</h1>
+        <h1 class="otsikko">LEIMAKORTTI</h1>
       </div>
       <div class="block aika"></div>
       <div class="block weather"></div>
@@ -44,9 +44,9 @@
           <h3 class="otsikko">Napauta RFID-lätkää puhelimen päällä tai kirjaudu tunnuksillasi sisään</h3>
           <!--Erottelu paikalla olo kuplille -->
           <div class="kuplat">
-            <p class="bubble paikalla">Paikalla</p>
-            <p class="bubble odottaa">Odottaa</p>
-            <p class="bubble poissa">Poissa</p>
+            <p class="bubble paikalla">Paikalla<span class="paikalla-olijat"></span></p>
+            <p class="bubble odottaa">Odottaa<span class="odottaa-olijat"></span></p>
+            <p class="bubble poissa">Poissa<span class="poissa-olijat"></span></p>
           </div>
         </div>
         <div class="block tyontekijat-wrapper">
@@ -88,21 +88,21 @@
 
       <div id="salasana-osa" hidden>
         <br>
-        <label for="salasana">Aseta salasana</label>
+        <label for="uusi-salasana">Aseta salasana</label>
         <br>
-        <input type="password" id="salasana" class="salasana" placeholder="Salasana" autocomplete="new-password">
+        <input type="password" id="uusi-salasana" class="salasana" placeholder="Salasana" autocomplete="new-password">
         <br>
-        <label for="salasana2">Syötä salasana uudelleen</label>
+        <label for="uusi-salasana2">Syötä salasana uudelleen</label>
         <br>
-        <input type="password" id="salasana2" class="salasana" placeholder="Salasana" autocomplete="new-password">
+        <input type="password" id="uusi-salasana2" class="salasana" placeholder="Syötä salasana uudelleen" autocomplete="new-password">
         <br>
-        <button id="tallenna-salasana" type="submit">Tallenna salasana</button>
+        <button id="tallenna-salasana" type="button">Tallenna salasana</button>
       </div>
       <div id="kulkutunniste-osa" hidden>
         <br>
         <label for="kulkutunniste">Näytä kulkutunnisteesi</label>
         <br>
-        <button id="tallenna-kulkutunniste" type="submit">Tallenna kulkutunniste</button>
+        <button id="tallenna-kulkutunniste" type="button">Tallenna kulkutunniste</button>
       </div>
        </div>
       <button id="sulje-henkilo-modaali" type="button">Sulje</button>

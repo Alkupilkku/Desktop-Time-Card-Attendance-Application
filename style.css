@@ -1,11 +1,12 @@
 body {
   padding: 0px 3px;
-  background-color: rgb(231, 183, 119);
+  background-color: rgb(49, 54, 59);
 }
 
 h1 {
   font-size: 25px;
   font-weight: bold;
+
 }
 
 h2 {
@@ -15,10 +16,12 @@ h2 {
 
 h3 {
   font-size: 20px;
+ 
 }
 
 .otsikko {
   padding: 5px 12px;
+  color: white;
 }
 
 .main-wrapper {
@@ -44,7 +47,7 @@ h3 {
 
 .block {
   display: flex;
-  background-color: rgb(221, 215, 124);
+  background-color: rgb(214, 207, 111);
   border-radius: 10px;
   flex-flow: column wrap;
   margin: 8px;
@@ -113,11 +116,10 @@ p {
 }
 
 .henkilo-kortti {
-  background-color: rgb(30, 170, 158);
   border-radius: 10px;
-  border: 2px solid white;
+  border: 2px solid rgb(61, 57, 57);
   background-clip: padding-box, border-box;
-  background-color: grey;
+  background-color: rgb(214, 207, 111);
   gap: 8px;
   display: flex;
   flex-flow: column wrap;
@@ -241,11 +243,11 @@ input,textarea,select,button{
   color: black;
 }
 button:hover {
-  filter: brightness(0.9);
+  filter: brightness(0.8);
 }
 
 button:focus-visible {
-  outline: 3px solid #93c5fd;
+  outline: 3px solid #dad052;
   outline-offset: 2px;
 }
 
@@ -454,7 +456,7 @@ dialog {
 
 .odottaa {
   position: relative;
-  background-color: grey;
+  background-color: rgb(88, 214, 197);
   z-index: 5;
 }
 
@@ -468,9 +470,13 @@ dialog {
 .poissa,
 .paikalla {
   padding: 5px 15px;
-
 }
 
+.odottaa-olijat,
+.poissa-olijat,
+.paikalla-olijat {
+ margin: 0px 0px 3px 0px;
+}
 .henkilo-asetukset,
 .admin-kirjautuminen,
 .salasana-admin-lisays {
@@ -509,4 +515,9 @@ button[type="button"]#lue-kulkutunniste {
   font-size: 15px;
   padding: 10px 15px;
   margin: 4px;
+}
+span{
+  padding: 5px;
+  font-size: 19px;
+  font-weight: 700;
 }
