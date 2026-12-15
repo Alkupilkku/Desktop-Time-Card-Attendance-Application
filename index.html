@@ -27,12 +27,14 @@
           <br>
           <input type="text" id="nimi" class="kayttajatunnus" placeholder="Käyttäjätunnus">
           <br>
-          <label for="salasana">Salasana</label>
+          <label for="salasana" >Salasana</label>
           <br>
-          <input type="password" id="salasana" class="salasana" placeholder="Salasana">
+          <input type="password" id="salasana" class="salasana" placeholder="Salasana" required>
           <br>
+          <div class="admin-kirjautumis-modaali-valinnat">
           <button id="laheta" type="button">Lähetä</button>
-          <button id="close-admin-modal" type="button">Sulje</button>
+          <button id="sulje-admin-modaali" type="button">Sulje</button>
+          </div>
         </form>
       </dialog>
     </header>
@@ -70,12 +72,20 @@
   </div>
   <!--Henkilö korttien yhteinen modaali, id check-->
   <dialog id="henkiloKortti-modaali">
-    <h3>Sisäänkirjautuminen</h3>
+    <h3 id="henkilo-modaali-otsikko">Sisäänkirjautuminen</h3>
     <form class="henkilo-asetukset">
+      <div id="kirjautumis-osa">
+        <label for="henkilo-kirjautumis-salasana">Salasana</label>
+        <input type="password" id="henkilo-kirjautumis-salasana" placeholder="Syötä salasana">
+        <p id="henkilo-kirjautumis-virhe"></p>
+        <button id="kirjautuminen-henkilo" type="button">Kirjaudu</button>
+      </div>
+      <div class="kirjautumis-asetus-osa">
       <div class="modaali-valinnat">
       <button id="salasananAsetus" type="button">Muuta salasanaa</button>
       <button id="kulkutunnisteAsetus" type="button">Lisää kulkutunniste</button>
       </div>
+
       <div id="salasana-osa" hidden>
         <br>
         <label for="salasana">Aseta salasana</label>
@@ -86,7 +96,7 @@
         <br>
         <input type="password" id="salasana2" class="salasana" placeholder="Salasana" autocomplete="new-password">
         <br>
-        <button id="tallenna" type="submit">Tallenna salasana</button>
+        <button id="tallenna-salasana" type="submit">Tallenna salasana</button>
       </div>
       <div id="kulkutunniste-osa" hidden>
         <br>
@@ -94,7 +104,8 @@
         <br>
         <button id="tallenna-kulkutunniste" type="submit">Tallenna kulkutunniste</button>
       </div>
-      <button id="close-modal" type="button">Sulje</button>
+       </div>
+      <button id="sulje-henkilo-modaali" type="button">Sulje</button>
     </form>
   </dialog>
   <script src="script.js"></script>
