@@ -472,6 +472,12 @@ dialog {
   padding: 5px 15px;
 }
 
+.henkilon-saapumis-aika,
+.henkilon-oma-nimi{
+  display: flex;
+  justify-content: space-between;
+  padding: 2px;
+}
 .odottaa-olijat,
 .poissa-olijat,
 .paikalla-olijat {
