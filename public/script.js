@@ -88,8 +88,7 @@ const kieliLista = [
   { id: "by", nimi: "Valko-Venäjä", flagURL: "https://flagcdn.com/w80/by.png" },
   { id: "va", nimi: "Vatikaanivaltio", flagURL: "https://flagcdn.com/w80/va.png" },
   { id: "ru", nimi: "Venäjä", flagURL: "https://flagcdn.com/w80/ru.png" },
-  { id: "ee", nimi: "Viro", flagURL: "https://flagcdn.com/w80/ee.png" },
-  { id: "us", nimi: "Yhdysvallat", flagURL: "https://flagcdn.com/w80/us.png" }
+  { id: "ee", nimi: "Viro", flagURL: "https://flagcdn.com/w80/ee.png" }
 ];
 const henkilosto = [
   { id: "1", tuloAika: "", nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", UID: "", salasana: "123" },
@@ -134,6 +133,23 @@ function saaLippu(kieliId, annettuNimi) {
   img.classList.add('logo');
   return img
 }
+
+//paikalla olo laskuri
+let paikallaOlijat = 0;
+let odottaaOlijat = 0;
+let poissaOlijat = 0;
+
+function paivitaLasnaolijat(){
+ paikallaOlijat = henkilosto.filter((henkilo) => henkilo.tila === "paikalla").length;
+ odottaaOlijat =  henkilosto.filter((henkilo) => henkilo.tila === "odottaa").length;
+ poissaOlijat =  henkilosto.filter((henkilo) => henkilo.tila === "poissa").length;
+const paikallaOlijatTila = document.querySelector(".paikalla-olijat");
+const odottaaOlijatTila = document.querySelector(".odottaa-olijat");
+const poissaOlijatTila = document.querySelector(".poissa-olijat");
+if(paikallaOlijatTila) paikallaOlijatTila.textContent = paikallaOlijat;
+if(odottaaOlijatTila)odottaaOlijatTila.textContent = odottaaOlijat;
+if(poissaOlijatTila)poissaOlijatTila.textContent = poissaOlijat;
+} 
 //Sää osuus
 
 const apikey = "a2399daa59fab6bf54657e87f9cfb8ad";
@@ -209,12 +225,13 @@ function henkiloKortit() {
   if (tyontekijat && tyontekijat.length > 0) {
     tyontekijat[0].innerHTML = "";
   }
-  for (let i = 0; i < henkilosto.length; i++) {
+  henkilosto.forEach((henkilo) =>
+   {
     const henkiloLaatikko = document.createElement("button");
     henkiloLaatikko.type = "button";
     henkiloLaatikko.classList.add("henkilo-kortti", "henkiloKortti-modaali");
     henkiloLaatikko.innerHTML = `
-<h3>${henkilosto[i].nimi}</h3>
+<h3>${henkilo.nimi}</h3>
 <div class="liput"></div>
 `
     henkiloLaatikko.addEventListener("click", () => {
@@ -223,8 +240,8 @@ function henkiloKortit() {
       }
     })
     const lippuSailio = henkiloLaatikko.querySelector(".liput")
-    const henkilonKieli = henkilosto[i].kielet || [];
-    const tyontekija = henkilosto[i].nimi;
+    const henkilonKieli = henkilo.kielet || [];
+    const tyontekija = henkilo.nimi;
     henkilonKieli.forEach((kieliId) => {
       const lippu = saaLippu(kieliId, tyontekija)
       if (lippu) {
@@ -234,7 +251,8 @@ function henkiloKortit() {
     if (tyontekijat[0]) {
       tyontekijat[0].appendChild(henkiloLaatikko)
     }
-  }
+    paivitaLasnaolijat();
+  })
 }
 if (sisaanKirjautuminen) {
   sisaanKirjautuminen.addEventListener("click", () => {
@@ -243,6 +261,7 @@ if (sisaanKirjautuminen) {
       return;
     }
     if (!henkilo.salasana || henkiloKirjautumisSalasana.value == henkilo.salasana) {
+
       kirjautumisModaaliAsetukset.hidden = false;
       kirjautumisOsa.hidden = true;
     } else {
@@ -251,12 +270,12 @@ if (sisaanKirjautuminen) {
   });
   if (tallennaSalasana) {
     tallennaSalasana.addEventListener("click", () => {
-      const henkilo = henkilosto.find((henkilo) => henkilo.id === valittuHenkiloId);
+      const henkilo = henkilosto.find((henkilo) => String(henkilo.id) === String(valittuHenkiloId));
       if (!henkilo) {
         return;
       }
-      const salasanaTallennus = document.querySelector("#salasana");
-      const salasanaTallennus2 = document.querySelector("#salasana2");
+      const salasanaTallennus = document.querySelector("#uusi-salasana");
+      const salasanaTallennus2 = document.querySelector("#uusi-salasana2");
       if (!salasanaTallennus || !salasanaTallennus2) return;
       if (!salasanaTallennus || salasanaTallennus.value !== salasanaTallennus2.value) {
         alert("Salasanat eivät täsmää!");
@@ -295,7 +314,7 @@ function alustaOhjaajat() {
     muokattavaOhjaajaId = "";
     lomake.reset();
     if (ohjaajaLomakeOtsikko) ohjaajaLomakeOtsikko.textContent = "Lisää Ohjaaja";
-    if (lahetysNappi) lahetysNappi.textContent = "Tallenna";
+    if (lahetysNappi) lahetysNappi.textContent = "Tallenna Ohjaaja";
   }
   function naytaOhjaajat() {
     sailio.innerHTML = "";
@@ -466,6 +485,7 @@ function adminKayttajaLista() {
     }
   }
 }
+paivitaLasnaolijat();
 adminKayttajaLista();
 //Dynaaminen työntekijän lisäys lomake kielilistaa varten
 
