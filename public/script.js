@@ -209,24 +209,38 @@ if (aika) {
 }
 
 //loki
-function haePaivaAvain(date = new Date()){
+function haePaivaAvain(date = new Date()) {
   return date.toLocaleDateString("sv-SE");
 }
-function kirjaaEnsimmainenKirjautuminen(henkilo, tuntiMuotoilija){
+function haeKuukaudenJakso(paivaAvain) {
+  const [vuosi, kuukausi, paiva] = paivaAvain.split("-");
+  const paivaNumero = Number(paiva);
+  const jaksoNimi = paivaNumero >= 15
+    ? `1.-15.${vuosi}.${kuukausi}`
+    : `16.-${vuosi}.${kuukausi}`;
+
+  const ryhmaAvain = `16.-${vuosi}-${kuukausi}-${paivaNumero <= 15 ? "A" : "B"}`;
+  const otsikko = paivaNumero >= 15
+    ? `Kuun Alku (1.-15.${Number(kuukausi)}.${vuosi})`
+    : `Kuun Loppu (16.- Kuun Loppu.${Number(kuukausi)}.${vuosi})`
+
+  return { ryhmaAvain, otsikko };
+}
+function kirjaaEnsimmainenKirjautuminen(henkilo, tuntiMuotoilija) {
   const nyt = new Date();
   const paivaAvain = haePaivaAvain(nyt);
   const kellonAika = tuntiMuotoilija.format(nyt);
-  if(!Array.isArray(henkilo.kirjautumisLoki)){
+  if (!Array.isArray(henkilo.kirjautumisLoki)) {
     henkilo.kirjautumisLoki = [];
   }
   const onJoKirjattuTanaan = henkilo.kirjautumisLoki.some((loki) => loki.paiva === paivaAvain);
-  if(!onJoKirjattuTanaan){
-    henkilo.kirjautumisLoki.push({paiva: paivaAvain, aika: kellonAika})
+  if (!onJoKirjattuTanaan) {
+    henkilo.kirjautumisLoki.push({ paiva: paivaAvain, aika: kellonAika })
   }
   const tanaanMerkinta = henkilo.kirjautumisLoki.find((loki) => loki.paiva === paivaAvain);
-  if(tanaanMerkinta){
+  if (tanaanMerkinta) {
     henkilo.tuloAika = tanaanMerkinta.aika;
-  }else{
+  } else {
     henkilo.tuloAika = kellonAika;
   }
   return {
@@ -234,22 +248,48 @@ function kirjaaEnsimmainenKirjautuminen(henkilo, tuntiMuotoilija){
     uusiMerkinta: !onJoKirjattuTanaan
   }
 }
-function naytaKirjautumisLoki(henkilo, lokiListaElementti){
-  if(!lokiListaElementti){
+function naytaKirjautumisLoki(henkilo, lokiListaElementti) {
+  if (!lokiListaElementti || !henkilo) {
     return;
   }
   lokiListaElementti.innerHTML = "";
   const loki = henkilo.kirjautumisLoki || [];
-  if(loki.length === 0){
+  if (loki.length === 0) {
     lokiListaElementti.innerHTML = "<li>Ei kirjautumismerkintöjä</li>"
     return;
   }
+
   const kaannettyLoki = [...loki].reverse();
-  for(let i = 0; i < kaannettyLoki.length; i++){
-    const merkinta = kaannettyLoki[i];
-    const rivi = document.createElement("li");
-    rivi.textContent = `${merkinta.paiva} - klo ${merkinta.aika}`;
-    lokiListaElementti.appendChild(rivi);
+  const aikaJaksot = new Map();
+
+  for (let merkinta of kaannettyLoki) {
+    const jakso = haeKuukaudenJakso(merkinta.paiva);
+    if(!aikaJaksot.has(jakso.ryhmaAvain)) {
+      aikaJaksot.set(jakso.ryhmaAvain, {
+        otsikko: jakso.otsikko,
+        merkinnat: []
+      });
+    }
+
+    aikaJaksot.get(jakso.ryhmaAvain).merkinnat.push(merkinta);
+  }
+
+  for (const [, ryhma] of aikaJaksot) {
+    const jaksoRivi = document.createElement("li");
+
+    const jaksoOtsikko = document.createElement("strong");
+    jaksoOtsikko.textContent = ryhma.otsikko;
+    jaksoRivi.appendChild(jaksoOtsikko);
+
+    const aliLista = document.createElement("ul");
+    for (const merkinta of ryhma.merkinnat) {
+      const aikaRivi = document.createElement("li");
+      aikaRivi.textContent = `${merkinta.paiva} - klo ${merkinta.aika}`;
+      aliLista.appendChild(aikaRivi);
+    }
+
+    jaksoRivi.appendChild(aliLista);
+    lokiListaElementti.appendChild(jaksoRivi);
   }
 }
 
@@ -265,6 +305,7 @@ function avaaHenkiloModaali(henkilo) {
   kirjautumisModaaliAsetukset.hidden = true;
   salasanaOsa.hidden = true;
   kulkutunnisteOsa.hidden = true;
+  lokiOsa.hidden = true;
   if (dialogi) {
     dialogi.showModal();
   }
@@ -313,14 +354,14 @@ if (sisaanKirjautuminen) {
       if (kirjautumisVirhe) { kirjautumisVirhe.textContent = ""; }
       kirjautumisModaaliAsetukset.hidden = false;
       kirjautumisOsa.hidden = true;
-      const tulos = kirjaaEnsimmainenKirjautuminen(henkilo,tuntiMuotoilija);
+      const tulos = kirjaaEnsimmainenKirjautuminen(henkilo, tuntiMuotoilija);
       localStorage.setItem("henkilostoData", JSON.stringify(henkilosto));
       if (tulos && henkiloModaaliOtsikko) {
-        henkiloModaaliOtsikko.innerHTML = 
-        `<span class="henkilon-oma-nimi">${henkilo.nimi}</span>
+        henkiloModaaliOtsikko.innerHTML =
+          `<span class="henkilon-oma-nimi">${henkilo.nimi}</span>
         <span class="henkilon-saapumis-aika">${tulos.kellonAika}</span>`;
       }
-      if(henkiloKirjautumisSalasana){
+      if (henkiloKirjautumisSalasana) {
         henkiloKirjautumisSalasana.value = "";
       }
     } else {
@@ -735,24 +776,23 @@ const sisaanTuloLoki = document.querySelector("#sisaan-tulo-loki");
 const lokiOsa = document.querySelector("#kirjautumis-loki-osa");
 const lokiLista = document.querySelector("#kirjautumisLokiLista");
 const takaisinNappi = document.querySelector("#takaisin-historia");
-if(lokiOsa && lokiLista && takaisinNappi){
-sisaanTuloLoki.addEventListener("click", () => {
-  const henkilo = henkilosto.find((tyontekija) => String(tyontekija.id) === String(valittuHenkiloId));
-  if(!henkilo){
-    return
-  }
-  if (kirjautumisOsa) kirjautumisOsa.hidden = true;
+if (lokiOsa && lokiLista && takaisinNappi) {
+  sisaanTuloLoki.addEventListener("click", () => {
+    const henkilo = henkilosto.find((tyontekija) => String(tyontekija.id) === String(valittuHenkiloId));
+    if (!henkilo) {
+      return
+    }
+    if (kirjautumisOsa) kirjautumisOsa.hidden = true;
     if (kirjautumisModaaliAsetukset) kirjautumisModaaliAsetukset.hidden = true;
     if (salasanaOsa) salasanaOsa.hidden = true;
     if (kulkutunnisteOsa) kulkutunnisteOsa.hidden = true;
     lokiOsa.hidden = false;
-    naytaKirjautumisLoki(henkilo,lokiLista);
-})
+    naytaKirjautumisLoki(henkilo, lokiLista);
+  })
 }
-if(takaisinNappi && lokiOsa){
+if (takaisinNappi && lokiOsa) {
   takaisinNappi.addEventListener("click", () => {
     lokiOsa.hidden = true;
+    if (kirjautumisModaaliAsetukset) { kirjautumisModaaliAsetukset.hidden = false; }
   })
-  if(kirjautumisModaaliAsetukset)
-    {kirjautumisModaaliAsetukset.hidden = false;}
 }
