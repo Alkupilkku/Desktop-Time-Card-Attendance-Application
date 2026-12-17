@@ -94,7 +94,14 @@ const kieliLista = [
   { id: "ee", nimi: "Viro", flagURL: "https://flagcdn.com/w80/ee.png" }
 ];
 const henkilosto = [
-  { id: "1", tuloAika: "", nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", UID: "", salasana: "123" },
+  {
+    id: "1", tuloAika: "", nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", UID: "", salasana: "123", kirjautumisLoki: [
+      { paiva: "2026-12-14", aika: "07:55:10", tila: "Ajoissa" },
+      { paiva: "2026-12-15", aika: "-", tila: "Poissa" },
+      { paiva: "2026-12-16", aika: "08:23:44", tila: "Myöhässä" },
+      { paiva: "2026-12-17", aika: "08:02:15", tila: "Ajoissa" }
+    ]
+  },
   { id: "2", tuloAika: "", nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", UID: "", salasana: "123" },
   { id: "3", tuloAika: "", nimi: "Heimo Häikäsevä", kielet: [], tila: "odottaa", UID: "", salasana: "123" },
   { id: "4", tuloAika: "", nimi: "Laura Loistava", kielet: [], tila: "paikalla", UID: "", salasana: "123" },
