@@ -137,7 +137,7 @@ function saaLippu(kieliId, annettuNimi) {
   return img
 }
 
-//paikalla olo laskuri
+// Läsnäolo laskuri
 let paikallaOlijat = 0;
 let odottaaOlijat = 0;
 let poissaOlijat = 0;
@@ -153,7 +153,7 @@ function paivitaLasnaolijat() {
   if (odottaaOlijatTila) odottaaOlijatTila.textContent = odottaaOlijat;
   if (poissaOlijatTila) poissaOlijatTila.textContent = poissaOlijat;
 }
-//Sää osuus
+//Sää osio
 
 const apikey = "a2399daa59fab6bf54657e87f9cfb8ad";
 const city = "Helsinki";
@@ -208,10 +208,23 @@ if (aika) {
   setInterval(paivitaKello, 1000);
 }
 
-//loki
+// Kirjautumisloki 
+const myohastymisRaja = { tunnit: 8, minuutit: 10 };
+
 function haePaivaAvain(date = new Date()) {
   return date.toLocaleDateString("sv-SE");
 }
+
+function laskeKirjautumisTila(date = new Date(), onPoissa = false) {
+  if (onPoissa) return "Poissa";
+  const tunnit = date.getHours();
+  const minuutit = date.getMinutes();
+  const nykyhetkiMinuutteina = tunnit * 60 + minuutit;
+  const rajaMinuutteina = myohastymisRaja.tunnit * 60 + myohastymisRaja.minuutit;
+
+  return nykyhetkiMinuutteina <= rajaMinuutteina ? "Ajoissa" : "Myöhässä";
+}
+
 function haeKuukaudenJakso(paivaAvain) {
   const [vuosi, kuukausi, paiva] = paivaAvain.split("-");
   const paivaNumero = Number(paiva);
@@ -226,74 +239,84 @@ function haeKuukaudenJakso(paivaAvain) {
 
   return { ryhmaAvain, otsikko };
 }
+
 function kirjaaEnsimmainenKirjautuminen(henkilo, tuntiMuotoilija) {
   const nyt = new Date();
   const paivaAvain = haePaivaAvain(nyt);
   const kellonAika = tuntiMuotoilija.format(nyt);
+  const laskettuTila = laskeKirjautumisTila(nyt, henkilo.tila === "poissa");
+
   if (!Array.isArray(henkilo.kirjautumisLoki)) {
     henkilo.kirjautumisLoki = [];
   }
-  const onJoKirjattuTanaan = henkilo.kirjautumisLoki.some((loki) => loki.paiva === paivaAvain);
-  if (!onJoKirjattuTanaan) {
-    henkilo.kirjautumisLoki.push({ paiva: paivaAvain, aika: kellonAika })
+
+  let tanaanMerkinta = henkilo.kirjautumisLoki.find((loki) => loki.paiva === paivaAvain);
+  if (!tanaanMerkinta) {
+    tanaanMerkinta = {
+      paiva: paivaAvain,
+      aika: kellonAika,
+      tila: laskettuTila
+    };
+    henkilo.kirjautumisLoki.push(tanaanMerkinta);
+  } else if (!tanaanMerkinta.tila) {
+    tanaanMerkinta.tila = laskettuTila;
   }
-  const tanaanMerkinta = henkilo.kirjautumisLoki.find((loki) => loki.paiva === paivaAvain);
-  if (tanaanMerkinta) {
-    henkilo.tuloAika = tanaanMerkinta.aika;
-  } else {
-    henkilo.tuloAika = kellonAika;
-  }
+  henkilo.tuloAika = tanaanMerkinta.aika;
   return {
     kellonAika: henkilo.tuloAika,
-    uusiMerkinta: !onJoKirjattuTanaan
-  }
+    tila: tanaanMerkinta.tila,
+    uusiMerkinta: henkilo.kirjautumisLoki[henkilo.kirjautumisLoki.length - 1] === tanaanMerkinta
+  };
 }
 function naytaKirjautumisLoki(henkilo, lokiListaElementti) {
   if (!lokiListaElementti || !henkilo) {
     return;
   }
   lokiListaElementti.innerHTML = "";
-  const loki = henkilo.kirjautumisLoki || [];
+  const loki = Array.isArray(henkilo.kirjautumisLoki) ? henkilo.kirjautumisLoki : [];
   if (loki.length === 0) {
-    lokiListaElementti.innerHTML = "<li>Ei kirjautumismerkintöjä</li>"
+    lokiListaElementti.innerHTML = `
+      <tr>
+        <td colspan="3">Ei kirjautumismerkintöjä</td>
+      </tr>
+    `;
     return;
   }
-
   const kaannettyLoki = [...loki].reverse();
-  const aikaJaksot = new Map();
 
-  for (let merkinta of kaannettyLoki) {
-    const jakso = haeKuukaudenJakso(merkinta.paiva);
-    if(!aikaJaksot.has(jakso.ryhmaAvain)) {
-      aikaJaksot.set(jakso.ryhmaAvain, {
-        otsikko: jakso.otsikko,
-        merkinnat: []
-      });
+  for (const merkinta of kaannettyLoki) {
+    const rivi = document.createElement("tr");
+    const tilaTeksti = merkinta.tila || (merkinta.aika ? "Ajoissa" : "Poissa");
+
+    const paivaSolu = document.createElement("td");
+    paivaSolu.textContent = merkinta.paiva || "-";
+
+    const aikaSolu = document.createElement("td");
+    aikaSolu.textContent = merkinta.aika || "-";
+
+    const tilaSolu = document.createElement("td");
+    tilaSolu.textContent = tilaTeksti;
+
+    if (tilaTeksti === "Ajoissa") {
+      tilaSolu.classList.add("tila-ajoissa");
+    } else if (tilaTeksti === "Myöhässä") {
+      tilaSolu.classList.add("tila-myohassa");
+    } else if (tilaTeksti === "Poissa") {
+      tilaSolu.classList.add("tila-poissa");
     }
 
-    aikaJaksot.get(jakso.ryhmaAvain).merkinnat.push(merkinta);
+    rivi.append(paivaSolu, aikaSolu, tilaSolu);
+    lokiListaElementti.appendChild(rivi);
   }
 
-  for (const [, ryhma] of aikaJaksot) {
-    const jaksoRivi = document.createElement("li");
-
-    const jaksoOtsikko = document.createElement("strong");
-    jaksoOtsikko.textContent = ryhma.otsikko;
-    jaksoRivi.appendChild(jaksoOtsikko);
-
-    const aliLista = document.createElement("ul");
-    for (const merkinta of ryhma.merkinnat) {
-      const aikaRivi = document.createElement("li");
-      aikaRivi.textContent = `${merkinta.paiva} - klo ${merkinta.aika}`;
-      aliLista.appendChild(aikaRivi);
-    }
-
-    jaksoRivi.appendChild(aliLista);
-    lokiListaElementti.appendChild(jaksoRivi);
-  }
+}
+function asetaHistoriaModaaliTila(aktiivinen) {
+  if (!dialogi) return;
+  dialogi.classList.toggle("historia-tila", aktiivinen);
 }
 
-//henkilö kortti etusivu
+
+//henkilökortit ja kirjautuminen etusivu
 
 
 function avaaHenkiloModaali(henkilo) {
@@ -396,7 +419,7 @@ if (dialogi && nappiKiini) {
   });
 }
 
-//ohjaaja kortti testitoiminta
+// ohjaajien hallinta 
 
 function alustaOhjaajat() {
   const sailio = document.querySelector(".ohjaajat");
@@ -500,7 +523,7 @@ ${adminNapitHTML}
   naytaOhjaajat();
 }
 alustaOhjaajat();
-//Henkilö tiedot admin puoli testaus
+// Työntekijöiden hallinta admin puoli
 let muokattavaHenkiloId = "";
 let tyontekijaLomakeOtsikko = null;
 let tyontekijaLomake = null;
@@ -588,7 +611,7 @@ function adminKayttajaLista() {
 }
 paivitaLasnaolijat();
 adminKayttajaLista();
-//Dynaaminen työntekijän lisäys lomake kielilistaa varten
+//Dynaaminen työntekijän lisäys lomake ja kielivalinnat
 
 const dropdown = kieliLista.map((kieli) => `<option value=${kieli.id}>${kieli.nimi}</option>`).join("")
 const forms = document.createElement("div");
@@ -734,7 +757,7 @@ if (tyontekijaLomake) {
   });
 }
 
-//Keytagin lukijan testaus
+// Kulkutunniste
 const muuntamatonId = "";
 const leimakortinId = muuntamatonId.toUpperCase();
 const kulkutunnisteLisaa = document.querySelector("#kulkutunnisteAsetus");
@@ -743,9 +766,8 @@ if (kulkutunnisteLisaa) {
     alert("Näytä kulkutunnistetta puhelimen päällä pari sekunttia.");
   })
 }
-//strict regex for desfire ^04[0-9A-F]{12}$ less strict ^[0-9A-F]{14}$
 
-//admin kirjautuminen
+// admin kirjautuminen ja sivun vaihdot
 
 if (dialog) {
   openBtn.addEventListener("click", () => dialog.showModal());
@@ -757,7 +779,7 @@ if (etusivu) {
   etusivu.addEventListener("click", () => window.location.href = "index.html");
 }
 
-//henkilökortti modaali ja sen toiminnot
+//henkilökortti modaalin toiminnot
 
 if (salasanaNappi && salasanaOsa && kulkutunnisteOsa) {
   salasanaNappi.addEventListener("click", () => {
@@ -776,23 +798,36 @@ const sisaanTuloLoki = document.querySelector("#sisaan-tulo-loki");
 const lokiOsa = document.querySelector("#kirjautumis-loki-osa");
 const lokiLista = document.querySelector("#kirjautumisLokiLista");
 const takaisinNappi = document.querySelector("#takaisin-historia");
-if (lokiOsa && lokiLista && takaisinNappi) {
+if (sisaanTuloLoki && lokiOsa && lokiLista) {
   sisaanTuloLoki.addEventListener("click", () => {
     const henkilo = henkilosto.find((tyontekija) => String(tyontekija.id) === String(valittuHenkiloId));
-    if (!henkilo) {
-      return
-    }
+    if (!henkilo) return;
+
     if (kirjautumisOsa) kirjautumisOsa.hidden = true;
     if (kirjautumisModaaliAsetukset) kirjautumisModaaliAsetukset.hidden = true;
     if (salasanaOsa) salasanaOsa.hidden = true;
     if (kulkutunnisteOsa) kulkutunnisteOsa.hidden = true;
+
     lokiOsa.hidden = false;
+    asetaHistoriaModaaliTila(true);
     naytaKirjautumisLoki(henkilo, lokiLista);
-  })
+  });
 }
+
 if (takaisinNappi && lokiOsa) {
   takaisinNappi.addEventListener("click", () => {
     lokiOsa.hidden = true;
+    asetaHistoriaModaaliTila(false);
     if (kirjautumisModaaliAsetukset) { kirjautumisModaaliAsetukset.hidden = false; }
-  })
+  });
+}
+
+if (dialogi && nappiKiini) {
+  nappiKiini.addEventListener("click", () => {
+    valittuHenkiloId = null;
+    asetaHistoriaModaaliTila(false);
+    if (lokiOsa) lokiOsa.hidden = true;
+    if (kirjautumisModaaliAsetukset) kirjautumisModaaliAsetukset.hidden = true;
+    dialogi.close();
+  });
 }
