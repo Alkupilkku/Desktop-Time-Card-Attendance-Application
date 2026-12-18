@@ -16,7 +16,7 @@ h2 {
 
 h3 {
   font-size: 20px;
- 
+
 }
 
 .otsikko {
@@ -131,6 +131,41 @@ p {
   text-align: end;
 }
 
+#henkiloKortti-modaali.historia-tila {
+  width: 90%;
+  max-width: 530px;
+  height: 78vh;
+  max-height: 680px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+#henkiloKortti-modaali.historia-tila .henkilo-asetukset {
+  position: static;
+  width: 100%;
+  height: auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#henkiloKortti-modaali.historia-tila #kirjautumis-loki-osa {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#henkiloKortti-modaali.historia-tila #takaisin-historia,
+#henkiloKortti-modaali.historia-tila #sulje-henkilo-modaali {
+  width: 100%;
+  margin: 4px 0 0 0;
+  align-self: stretch;
+}
+
 .kellonAika {
   font-weight: bold;
   font-size: 19px;
@@ -238,10 +273,14 @@ button {
   margin: 4px;
 }
 
-input,textarea,select,button{
+input,
+textarea,
+select,
+button {
   background-color: bisque;
   color: black;
 }
+
 button:hover {
   filter: brightness(0.8);
 }
@@ -262,14 +301,16 @@ textarea {
   width: 97%;
   margin: 4px;
 }
+
 .muokkaa-kayttajaa {
   border-radius: 12px;
   border: 1px solid grey;
   width: 97%;
 }
+
 .muokkaa-ohjaajaa,
-.ohjaaja-poista{
-    border-radius: 10px;
+.ohjaaja-poista {
+  border-radius: 10px;
   border: 1px solid grey;
   box-sizing: border-box;
   font-size: 15px;
@@ -277,6 +318,7 @@ textarea {
   margin: 4px;
   width: 40%;
 }
+
 input[type="text"].kayttajatunnus,
 input[type="password"].salasana {
   width: 100%;
@@ -372,12 +414,49 @@ form {
 
 .logo {
   background-color: aquamarine;
-  width:30px;
-  height:18px;
+  width: 30px;
+  height: 18px;
 }
-.liput{
+
+.liput {
   padding: 1px;
   margin: 1px;
+}
+
+.loki-taulukko-kehys {
+  flex: 1;
+  min-height: 180px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin: 12px 0;
+  border: 1px solid #c9b88a;
+  border-radius: 8px;
+  background-color: #fffdf5;
+}
+
+.loki-taulukko {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.loki-taulukko th,
+.loki-taulukko td {
+  width: 33.33%;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e6dcc0;
+  font-size: 15px;
+  word-wrap: break-word;
+}
+
+.loki-taulukko thead th {
+  position: sticky;
+  top: 0;
+  background-color: rgb(214, 207, 111);
+  color: black;
+  font-weight: 700;
+  z-index: 2;
 }
 
 dialog {
@@ -395,12 +474,14 @@ dialog {
   border-color: grey;
   font-size: 18px;
   font-weight: 700;
- 
+
 }
-#laheta{
+
+#laheta {
   align-self: baseline !important;
 }
-#sulje-admin-modaali{
+
+#sulje-admin-modaali {
   align-self: end !important;
 }
 
@@ -448,6 +529,21 @@ dialog {
   border-radius: 0px 20px 20px 0px;
 }
 
+.tila-ajoissa {
+  color: green;
+  font-weight: bold;
+}
+
+.tila-myohassa {
+  color: orange;
+  font-weight: bold;
+}
+
+.tila-poissa {
+  color: red;
+  font-weight: bold;
+}
+
 .paikalla {
   position: relative;
   background-color: greenyellow;
@@ -472,11 +568,19 @@ dialog {
   padding: 5px 15px;
 }
 
+.henkilon-saapumis-aika,
+.henkilon-oma-nimi {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px;
+}
+
 .odottaa-olijat,
 .poissa-olijat,
 .paikalla-olijat {
- margin: 0px 0px 3px 0px;
+  margin: 0px 0px 3px 0px;
 }
+
 .henkilo-asetukset,
 .admin-kirjautuminen,
 .salasana-admin-lisays {
@@ -484,25 +588,30 @@ dialog {
   width: 28vw;
   height: 23vh;
 }
-.admin-kirjautumis-modaali-valinnat{
-position: absolute;
-left: 0;
-right: 0;
-bottom: 0;
-display: flex;
-justify-content: space-between;
-}
-.modaali-valinnat{
+
+.admin-kirjautumis-modaali-valinnat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   justify-content: space-between;
 }
-#sulje-henkilo-modaali{
+
+.modaali-valinnat {
+  display: flex;
+  justify-content: space-between;
+}
+
+#sulje-henkilo-modaali {
   display: flex;
   align-self: end;
 }
-.logo{
+
+.logo {
   margin-left: 2px;
 }
+
 button[type="button"]#salasananAsetus,
 button[type="button"]#kulkutunnisteAsetus,
 button[type="submit"]#tallenna-kulkutunniste,
@@ -516,7 +625,8 @@ button[type="button"]#lue-kulkutunniste {
   padding: 10px 15px;
   margin: 4px;
 }
-span{
+
+span {
   padding: 5px;
   font-size: 19px;
   font-weight: 700;

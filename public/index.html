@@ -27,13 +27,13 @@
           <br>
           <input type="text" id="nimi" class="kayttajatunnus" placeholder="Käyttäjätunnus">
           <br>
-          <label for="salasana" >Salasana</label>
+          <label for="salasana">Salasana</label>
           <br>
           <input type="password" id="salasana" class="salasana" placeholder="Salasana" required>
           <br>
           <div class="admin-kirjautumis-modaali-valinnat">
-          <button id="laheta" type="button">Lähetä</button>
-          <button id="sulje-admin-modaali" type="button">Sulje</button>
+            <button id="laheta" type="button">Lähetä</button>
+            <button id="sulje-admin-modaali" type="button">Sulje</button>
           </div>
         </form>
       </dialog>
@@ -79,32 +79,51 @@
         <input type="password" id="henkilo-kirjautumis-salasana" placeholder="Syötä salasana">
         <p id="henkilo-kirjautumis-virhe"></p>
         <button id="kirjautuminen-henkilo" type="button">Kirjaudu</button>
+
       </div>
       <div class="kirjautumis-asetus-osa">
-      <div class="modaali-valinnat">
-      <button id="salasananAsetus" type="button">Muuta salasanaa</button>
-      <button id="kulkutunnisteAsetus" type="button">Lisää kulkutunniste</button>
+        <div class="modaali-valinnat">
+          <button id="salasananAsetus" type="button">Muuta salasanaa</button>
+          <button id="kulkutunnisteAsetus" type="button">Lisää kulkutunniste</button>
+          <button id="sisaan-tulo-loki" type="button">Historia</button>
+        </div>
+        <div id="salasana-osa" hidden>
+          <br>
+          <label for="uusi-salasana">Aseta salasana</label>
+          <br>
+          <input type="password" id="uusi-salasana" class="salasana" placeholder="Salasana" autocomplete="new-password">
+          <br>
+          <label for="uusi-salasana2">Syötä salasana uudelleen</label>
+          <br>
+          <input type="password" id="uusi-salasana2" class="salasana" placeholder="Syötä salasana uudelleen"
+            autocomplete="new-password">
+          <br>
+          <button id="tallenna-salasana" type="button">Tallenna salasana</button>
+        </div>
+        <div id="kulkutunniste-osa" hidden>
+          <br>
+          <label for="kulkutunniste">Näytä kulkutunnisteesi</label>
+          <br>
+          <button id="tallenna-kulkutunniste" type="button">Tallenna kulkutunniste</button>
+        </div>
       </div>
-
-      <div id="salasana-osa" hidden>
-        <br>
-        <label for="uusi-salasana">Aseta salasana</label>
-        <br>
-        <input type="password" id="uusi-salasana" class="salasana" placeholder="Salasana" autocomplete="new-password">
-        <br>
-        <label for="uusi-salasana2">Syötä salasana uudelleen</label>
-        <br>
-        <input type="password" id="uusi-salasana2" class="salasana" placeholder="Syötä salasana uudelleen" autocomplete="new-password">
-        <br>
-        <button id="tallenna-salasana" type="button">Tallenna salasana</button>
+      <div id="kirjautumis-loki-osa" hidden>
+        <h3>Kirjautumishistoria</h3>
+        <div class="loki-taulukko-kehys">
+          <table class="loki-taulukko">
+            <thead>
+              <tr>
+                <th>Päivämäärä</th>
+                <th>Aika</th>
+                <th>Tila</th>
+              </tr>
+            </thead>
+            <tbody id="kirjautumisLokiLista"></tbody>
+          </table>
+        </div>
+        <button type="button" id="takaisin-historia">Takaisin</button>
       </div>
-      <div id="kulkutunniste-osa" hidden>
-        <br>
-        <label for="kulkutunniste">Näytä kulkutunnisteesi</label>
-        <br>
-        <button id="tallenna-kulkutunniste" type="button">Tallenna kulkutunniste</button>
       </div>
-       </div>
       <button id="sulje-henkilo-modaali" type="button">Sulje</button>
     </form>
   </dialog>
