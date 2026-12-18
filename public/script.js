@@ -98,7 +98,7 @@ const henkilosto = [
     id: "1", tuloAika: "", nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", UID: "", salasana: "123", kirjautumisLoki: [
       { paiva: "2026-12-14", aika: "07:55:10", tila: "Ajoissa" },
       { paiva: "2026-12-15", aika: "-", tila: "Poissa" },
-      { paiva: "2026-12-16", aika: "08:23:44", tila: "Myöhässä" },
+      { paiva: "2026-12-16", aika: "09:23:44", tila: "Myöhässä" },
       { paiva: "2026-12-17", aika: "08:02:15", tila: "Ajoissa" }
     ]
   },
@@ -216,31 +216,48 @@ if (aika) {
 }
 
 // Kirjautumisloki 
-const myohastymisRaja = { tunnit: 8, minuutit: 10 };
+const aikaRajat = {
+  aloitusTunnit: 9,
+  aloitusMinuutit: 0,
+  ajoissaSallittuYlitys: 5,
+  myöhässäMaxYlitys: 30,
+  lopetusTunnit: 15,
+  lopetusMinuutit: 0
+};
 
 function haePaivaAvain(date = new Date()) {
   return date.toLocaleDateString("sv-SE");
 }
 
 function laskeKirjautumisTila(date = new Date(), onPoissa = false) {
+  console.trace("laskeKirjautumisTila", { date, onPoissa });
   if (onPoissa) return "Poissa";
   const tunnit = date.getHours();
   const minuutit = date.getMinutes();
-  const nykyhetkiMinuutteina = tunnit * 60 + minuutit;
-  const rajaMinuutteina = myohastymisRaja.tunnit * 60 + myohastymisRaja.minuutit;
 
-  return nykyhetkiMinuutteina <= rajaMinuutteina ? "Ajoissa" : "Myöhässä";
+  const nykyhetkiMinuutteina = tunnit * 60 + minuutit;
+  const aloitusMinuutteina = aikaRajat.aloitusTunnit * 60 + aikaRajat.aloitusMinuutit;
+  const ajoissaRaja = aloitusMinuutteina + aikaRajat.ajoissaSallittuYlitys;
+  const myohassaRaja = aloitusMinuutteina + aikaRajat.myöhässäMaxYlitys;
+
+  if(nykyhetkiMinuutteina <= ajoissaRaja){
+    return "Ajoissa"
+  }else if(nykyhetkiMinuutteina <= myohassaRaja){
+    return "Myöhässä"
+  }else{
+    return "Poissa"
+  }
 }
 
 function haeKuukaudenJakso(paivaAvain) {
   const [vuosi, kuukausi, paiva] = paivaAvain.split("-");
   const paivaNumero = Number(paiva);
-  const jaksoNimi = paivaNumero >= 15
+  const kuunAlku = paivaNumero <= 15
     ? `1.-15.${vuosi}.${kuukausi}`
     : `16.-${vuosi}.${kuukausi}`;
 
-  const ryhmaAvain = `16.-${vuosi}-${kuukausi}-${paivaNumero <= 15 ? "A" : "B"}`;
-  const otsikko = paivaNumero >= 15
+  const ryhmaAvain = `${vuosi}-${kuukausi}-${kuunAlku ? "A" : "B"}`;
+  const otsikko = kuunAlku
     ? `Kuun Alku (1.-15.${Number(kuukausi)}.${vuosi})`
     : `Kuun Loppu (16.- Kuun Loppu.${Number(kuukausi)}.${vuosi})`
 
@@ -251,7 +268,7 @@ function kirjaaEnsimmainenKirjautuminen(henkilo, tuntiMuotoilija) {
   const nyt = new Date();
   const paivaAvain = haePaivaAvain(nyt);
   const kellonAika = tuntiMuotoilija.format(nyt);
-  const laskettuTila = laskeKirjautumisTila(nyt, henkilo.tila === "poissa");
+  const laskettuTila = laskeKirjautumisTila(nyt, false);
 
   if (!Array.isArray(henkilo.kirjautumisLoki)) {
     henkilo.kirjautumisLoki = [];
@@ -269,6 +286,7 @@ function kirjaaEnsimmainenKirjautuminen(henkilo, tuntiMuotoilija) {
     tanaanMerkinta.tila = laskettuTila;
   }
   henkilo.tuloAika = tanaanMerkinta.aika;
+  henkilo.tila = tanaanMerkinta.tila.toLowerCase();
   return {
     kellonAika: henkilo.tuloAika,
     tila: tanaanMerkinta.tila,
