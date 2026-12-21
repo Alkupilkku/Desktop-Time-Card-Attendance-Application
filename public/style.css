@@ -130,19 +130,26 @@ p {
   width: 316px;
   text-align: end;
 }
+.sisaanTuloAjat{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
 
-#henkiloKortti-modaali.historia-tila {
+#henkiloKortti-modaali.historia-tila,
+.historia-admin-puoli.historia-tila {
   width: 90%;
-  max-width: 530px;
-  height: 78vh;
-  max-height: 680px;
+  max-width: 600px;
+  height: 84vh;
+  max-height: 720px;
   display: flex;
   flex-direction: column;
   padding: 16px;
   box-sizing: border-box;
 }
 
-#henkiloKortti-modaali.historia-tila .henkilo-asetukset {
+#henkiloKortti-modaali.historia-tila .henkilo-asetukset,
+.historia-admin-puoli.historia-tila .henkilo-asetukset {
   position: static;
   width: 100%;
   height: auto;
@@ -152,7 +159,8 @@ p {
   flex-direction: column;
 }
 
-#henkiloKortti-modaali.historia-tila #kirjautumis-loki-osa {
+#henkiloKortti-modaali.historia-tila #kirjautumis-loki-osa,
+.historia-admin-puoli #kirjautumis-loki-historia-admin {
   flex: 1;
   min-height: 0;
   display: flex;
@@ -240,6 +248,12 @@ button[type="button"]#peruuta-muokkaus {
   flex: 1;
 }
 
+.muokkaus-napit{
+  display: flex;
+  justify-content: space-between;
+  padding: 0px 14px 0px 0px;
+}
+
 .weather {
   padding: 12px 50px 12px 50px;
   margin: 2px;
@@ -302,10 +316,11 @@ textarea {
   margin: 4px;
 }
 
-.muokkaa-kayttajaa {
+.muokkaa-kayttajaa,
+.ilmoita-kayttajaa {
   border-radius: 12px;
   border: 1px solid grey;
-  width: 97%;
+  width: 47%;
 }
 
 .muokkaa-ohjaajaa,

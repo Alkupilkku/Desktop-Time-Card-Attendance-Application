@@ -37,6 +37,17 @@ const closeBtn = document.querySelector("#sulje-admin-modaali");
 const laheta = document.querySelector("#laheta");
 const etusivu = document.querySelector("#etusivu");
 
+const lokiOsaHistoriaAdmin = document.querySelector("#kirjautumis-loki-historia-admin");
+const takaisinNappiAdmin = document.querySelector("#takaisin-historia-admin");
+const historiaAdmin = document.querySelector(".historia-admin-puoli");
+const lokiOsaSyyAdmin = document.querySelector("#kirjautumis-loki-syy-admin");
+
+const sisaanTuloLoki = document.querySelector("#sisaan-tulo-loki");
+const lokiOsa = document.querySelector("#kirjautumis-loki-osa");
+const lokiLista = document.querySelector("#kirjautumisLokiLista");
+const takaisinNappi = document.querySelector("#takaisin-historia");
+
+
 let valittuHenkiloId = null;
 //listat
 
@@ -93,6 +104,12 @@ const kieliLista = [
   { id: "ru", nimi: "Venäjä", flagURL: "https://flagcdn.com/w80/ru.png" },
   { id: "ee", nimi: "Viro", flagURL: "https://flagcdn.com/w80/ee.png" }
 ];
+const mahdollisetTilat = [
+  {syy: "Sairaana", nimi: "Sairaana"},
+  {syy: "Ilmoitettu poissaolo",nimi: "Ilmoitettu poissaolo"},
+  {syy: "Luvaton poissaolo", nimi: "Luvaton poissaolo"},
+  {syy: "Muu syy:", nimi: "Muu syy:"},
+]
 const henkilosto = [
   {
     id: "1", tuloAika: "", nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", UID: "", salasana: "123", kirjautumisLoki: [
@@ -102,10 +119,39 @@ const henkilosto = [
       { paiva: "2026-12-17", aika: "08:02:15", tila: "Ajoissa" }
     ]
   },
-  { id: "2", tuloAika: "", nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", UID: "", salasana: "123" },
+  {
+    id: "2", tuloAika: "14:50", nimi: "Seppo Selkeä", kielet: [], tila: "paikalla", UID: "", salasana: "123", kirjautumisLoki: [
+      { paiva: "2026-12-14", aika: "07:55:10", tila: "Ajoissa" },
+      { paiva: "2026-12-15", aika: "-", tila: "Poissa" },
+      { paiva: "2026-12-16", aika: "09:23:44", tila: "Myöhässä" },
+      { paiva: "2026-12-17", aika: "08:02:15", tila: "Ajoissa" }
+    ]
+  },
   { id: "3", tuloAika: "", nimi: "Heimo Häikäsevä", kielet: [], tila: "odottaa", UID: "", salasana: "123" },
   { id: "4", tuloAika: "", nimi: "Laura Loistava", kielet: [], tila: "paikalla", UID: "", salasana: "123" },
-  { id: "5", tuloAika: "", nimi: "Tanja Taitava", kielet: [], tila: "paikalla", UID: "", salasana: "123" },
+  {
+    id: "5", tuloAika: "", nimi: "Tanja Taitava", kielet: [], tila: "paikalla", UID: "", salasana: "123", kirjautumisLoki: [
+      { paiva: "2026-12-14", aika: "07:55:10", tila: "Ajoissa" },
+      { paiva: "2026-12-15", aika: "-", tila: "Poissa" },
+      { paiva: "2026-12-16", aika: "09:23:44", tila: "Myöhässä" },
+      { paiva: "2026-12-17", aika: "08:02:15", tila: "Ajoissa" },
+      { paiva: "2026-12-11", aika: "07:55:10", tila: "Ajoissa" },
+      { paiva: "2026-12-10", aika: "-", tila: "Poissa" },
+      { paiva: "2026-12-09", aika: "09:23:44", tila: "Myöhässä" },
+      { paiva: "2026-12-08", aika: "08:02:15", tila: "Ajoissa" },
+      { paiva: "2026-12-07", aika: "07:55:10", tila: "Ajoissa" },
+      { paiva: "2026-12-04", aika: "-", tila: "Poissa" },
+      { paiva: "2026-12-03", aika: "09:23:44", tila: "Myöhässä" },
+      { paiva: "2026-12-01", aika: "08:02:15", tila: "Ajoissa" },
+      { paiva: "2026-11-30", aika: "07:55:10", tila: "Ajoissa" },
+      { paiva: "2026-11-29", aika: "-", tila: "Poissa" },
+      { paiva: "2026-11-28", aika: "09:23:44", tila: "Myöhässä" },
+      { paiva: "2026-11-25", aika: "08:02:15", tila: "Ajoissa" }
+    ], syyLoki: [
+      {paiva: "2026-11-29", syy: "Sairaana"},
+      {paiva: "2026-12-15", syy: "Luvaton poissaolo"}
+    ]
+  },
   { id: "6", tuloAika: "", nimi: "Repe Reipas", kielet: [], tila: "poissa", UID: "", salasana: "123" }
 ];
 const ohjaajatLista = [
@@ -240,11 +286,11 @@ function laskeKirjautumisTila(date = new Date(), onPoissa = false) {
   const ajoissaRaja = aloitusMinuutteina + aikaRajat.ajoissaSallittuYlitys;
   const myohassaRaja = aloitusMinuutteina + aikaRajat.myöhässäMaxYlitys;
 
-  if(nykyhetkiMinuutteina <= ajoissaRaja){
+  if (nykyhetkiMinuutteina <= ajoissaRaja) {
     return "Ajoissa"
-  }else if(nykyhetkiMinuutteina <= myohassaRaja){
+  } else if (nykyhetkiMinuutteina <= myohassaRaja) {
     return "Myöhässä"
-  }else{
+  } else {
     return "Poissa"
   }
 }
@@ -336,8 +382,13 @@ function naytaKirjautumisLoki(henkilo, lokiListaElementti) {
 
 }
 function asetaHistoriaModaaliTila(aktiivinen) {
-  if (!dialogi) return;
-  dialogi.classList.toggle("historia-tila", aktiivinen);
+  if (dialogi) {
+    dialogi.classList.toggle("historia-tila", aktiivinen);
+  } else if (historiaAdmin) {
+    historiaAdmin.classList.toggle("historia-tila", aktiivinen)
+  } else {
+    return;
+  };
 }
 
 
@@ -548,6 +599,7 @@ ${adminNapitHTML}
   naytaOhjaajat();
 }
 alustaOhjaajat();
+
 // Työntekijöiden hallinta admin puoli
 let muokattavaHenkiloId = "";
 let tyontekijaLomakeOtsikko = null;
@@ -556,6 +608,11 @@ let peruutaNappi = null;
 let lahetysNappi = null;
 let salasanaTyontekijaNappi = null;
 let luonnosSalasana = "";
+
+
+const tilaLista = mahdollisetTilat.map((tila) => `<option value=${tila.tila}>${tila.tila}</option>`).join("");
+
+
 
 function nollaaTyontekijaLomake() {
   if (!tyontekijaLomake) {
@@ -579,14 +636,19 @@ function adminKayttajaLista() {
     henkiloLaatikkoAdmin.innerHTML = `
 <p>${henkilosto[i].nimi}</p>
 <p class="liput"></p>
-<p>${henkilosto[i].tuloAika}</p>
+<div class="sisaanTuloAjat">
+<span>${henkilosto[i].tuloAika}</span>
+<button type="button" class="kayttaja-historia">Historia</button>
+</div>
 <div class="tila-kisko">
 <span class="tila-palikka1">Paikalla</span>
 <span class="tila-palikka2">Odottaa</span>
 <span class="tila-palikka3">Poissa</span>
 </div>
+<div class="nappi-joukko">
 <button type="button" class="muokkaa-kayttajaa">Muokkaa</button>
-`
+<button type="button" class="ilmoita-kayttajaa">Ilmoita tilasta</button>
+</div>`
     const kayttajaMuokkaus = henkiloLaatikkoAdmin.querySelector(".muokkaa-kayttajaa");
     if (kayttajaMuokkaus) {
       kayttajaMuokkaus.addEventListener("click", function () {
@@ -598,6 +660,25 @@ function adminKayttajaLista() {
         if (lahetysNappi) lahetysNappi.textContent = "Tallenna muutokset";
         if (salasanaTyontekijaNappi) salasanaTyontekijaNappi.textContent = "Muokkaa salasanaa";
       });
+    }
+    const kayttajaHistoria = henkiloLaatikkoAdmin.querySelector(".kayttaja-historia");
+    if (kayttajaHistoria) {
+      kayttajaHistoria.addEventListener("click", () => historiaAdmin.showModal());
+      if (kayttajaHistoria && lokiOsaHistoriaAdmin && lokiLista) {
+        kayttajaHistoria.addEventListener("click", () => {
+          const henkilo = henkilosto[i];
+          if (!henkilo) return;
+
+          lokiOsaHistoriaAdmin.hidden = false;
+          asetaHistoriaModaaliTila(true);
+          naytaKirjautumisLoki(henkilo, lokiLista);
+        });
+      }
+    }
+    const syyIlmoitus = henkiloLaatikkoAdmin.querySelector(".ilmoita-kayttajaa");
+    if(syyIlmoitus){
+      syyIlmoitus.addEventListener("click", () => historiaAdmin.showModal());
+
     }
     const palikka1 = henkiloLaatikkoAdmin.querySelector(".tila-palikka1");
     const palikka2 = henkiloLaatikkoAdmin.querySelector(".tila-palikka2");
@@ -803,7 +884,15 @@ if (dialog) {
 if (etusivu) {
   etusivu.addEventListener("click", () => window.location.href = "index.html");
 }
-
+if (takaisinNappiAdmin) {
+  takaisinNappiAdmin.addEventListener("click", () => historiaAdmin.close());
+}
+if (takaisinNappiAdmin && lokiOsaHistoriaAdmin) {
+  takaisinNappiAdmin.addEventListener("click", () => {
+    lokiOsaHistoriaAdmin.hidden = true;
+    asetaHistoriaModaaliTila(false);
+  })
+}
 //henkilökortti modaalin toiminnot
 
 if (salasanaNappi && salasanaOsa && kulkutunnisteOsa) {
@@ -819,10 +908,7 @@ if (kulkutunnisteNappi && salasanaOsa && kulkutunnisteOsa) {
     salasanaOsa.hidden = true;
   })
 }
-const sisaanTuloLoki = document.querySelector("#sisaan-tulo-loki");
-const lokiOsa = document.querySelector("#kirjautumis-loki-osa");
-const lokiLista = document.querySelector("#kirjautumisLokiLista");
-const takaisinNappi = document.querySelector("#takaisin-historia");
+
 if (sisaanTuloLoki && lokiOsa && lokiLista) {
   sisaanTuloLoki.addEventListener("click", () => {
     const henkilo = henkilosto.find((tyontekija) => String(tyontekija.id) === String(valittuHenkiloId));
