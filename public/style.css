@@ -438,6 +438,10 @@ form {
   margin: 1px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .loki-taulukko-kehys {
   flex: 1;
   min-height: 180px;
@@ -481,7 +485,11 @@ dialog {
   font-size: 18px;
   font-weight: 700;
 }
-
+#poissaoloIlmoitusAdmin {
+  position: fixed;
+  margin: auto;
+  z-index: 1000;
+}
 #laheta,
 #sulje-admin-modaali {
   display: flex;

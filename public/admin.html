@@ -122,24 +122,46 @@
         <button type="button" id="takaisin-historia-admin">Takaisin</button>
         <button type="button" id="historia-syyt">Ilmoitetut tilat</button>
       </div>
-      <div id="kirjautumis-loki-syy-admin" hidden>
-        <h3>Kirjautumishistoria</h3>
-        <div class="loki-taulukko-kehys">
-          <table class="loki-taulukko">
-            <thead>
-              <tr>
-                <th>Päivämäärä</th>
-                <th>Syy</th>
-                <select class="syyt">Tila</select>
-              </tr>
-            </thead>
-            <tbody id="kirjautumisLokiLista"></tbody>
-          </table>
-        </div>
-          <div class="nappi-joukko">
-          <button type="button" id="takaisin-historia-admin">Takaisin</button>
-          <button type="button" id="historia-syyt">Ilmoitetut tilat</button>
-        </div>
+    </div>
+    <div id="poissaolo-loki-historia-admin" hidden>
+      <h3>Ilmoitetut tilat</h3>
+      <div class="loki-taulukko-kehys">
+        <table class="loki-taulukko">
+          <thead>
+            <tr>
+              <th>Päivämäärä</th>
+              <th>Syy</th>
+              <th>Tarkennus</th>
+            </tr>
+          </thead>
+          <tbody id="poissaoloLokiLista"></tbody>
+        </table>
+      </div>
+      <button type="button" id="takaisin-kirjautumis-historia">
+        Takaisin
+      </button>
+    </div>
+  </dialog>
+  <dialog id="poissaoloIlmoitusAdmin">
+    <h3>Ilmoita työntekijän tilasta</h3>
+    <form id="poissaoloIlmoitusLomake">
+      <label for="poissaoloPaiva">Poissaolon päivämäärä</label>
+      <input type="date" id="poissaoloPaiva" required>
+      <label for="poissaoloSyy">Poissaolon syy</label>
+      <select id="poissaoloSyy" required>
+        <option value="">Valitse syy</option>
+        <option value="Sairaana">Sairaana</option>
+        <option value="Ilmoitettu poissaolo">Ilmoitettu poissaolo</option>
+        <option value="Luvaton poissaolo">Luvaton poissaolo</option>
+        <option value="Muu syy">Muu syy</option>
+      </select>
+      <label for="poissaoloLisatiedot">Tarkennus</label>
+      <textarea id="poissaoloLisatiedot" placeholder="Lisää tarvittaessa tarkennuksia..."></textarea>
+      <div class="nappi-joukko">
+        <button type="button" id="suljePoissaoloIlmoitus">Peruuta</button>
+        <button type="submit">Tallenna ilmoitus</button>
+      </div>
+    </form>
   </dialog>
   <script src="script.js"></script>
 </body>

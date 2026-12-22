@@ -37,6 +37,18 @@ const closeBtn = document.querySelector("#sulje-admin-modaali");
 const laheta = document.querySelector("#laheta");
 const etusivu = document.querySelector("#etusivu");
 
+const poissaoloPaiva = document.querySelector("#poissaoloPaiva");
+const poissaoloIlmoitusLomake = document.querySelector("#poissaoloIlmoitusLomake");
+const poissaoloSyy = document.querySelector("#poissaoloSyy");
+const poissaoloLisatiedot = document.querySelector("#poissaoloLisatiedot");
+
+const historiaSyyt = document.querySelector("#historia-syyt");
+const takaisinHistoria = document.querySelector("#takaisin-kirjautumis-historia");
+const poissaoloLokiHistoria = document.querySelector("#poissaolo-loki-historia-admin");
+const poissaoloIlmoitusAdmin = document.querySelector("#poissaoloIlmoitusAdmin");
+const suljePoissaoloIlmoitus = document.querySelector("#suljePoissaoloIlmoitus");
+const poissaoloLokiLista = document.querySelector("#poissaoloLokiLista");
+
 const lokiOsaHistoriaAdmin = document.querySelector("#kirjautumis-loki-historia-admin");
 const takaisinNappiAdmin = document.querySelector("#takaisin-historia-admin");
 const historiaAdmin = document.querySelector(".historia-admin-puoli");
@@ -105,11 +117,28 @@ const kieliLista = [
   { id: "ee", nimi: "Viro", flagURL: "https://flagcdn.com/w80/ee.png" }
 ];
 const mahdollisetTilat = [
-  {syy: "Sairaana", nimi: "Sairaana"},
-  {syy: "Ilmoitettu poissaolo",nimi: "Ilmoitettu poissaolo"},
-  {syy: "Luvaton poissaolo", nimi: "Luvaton poissaolo"},
-  {syy: "Muu syy:", nimi: "Muu syy:"},
-]
+  { syy: "Sairaana", nimi: "Sairaana" },
+  { syy: "Ilmoitettu poissaolo", nimi: "Ilmoitettu poissaolo" },
+  { syy: "Luvaton poissaolo", nimi: "Luvaton poissaolo" },
+  { syy: "Muu syy:", nimi: "Muu syy:" },
+];
+
+let poissaoloIlmoitukset = [
+  {
+    id: 1,
+    henkiloId: "5",
+    paiva: "2026-11-29",
+    syy: "Sairaana",
+    lisatiedot: ""
+  },
+  {
+    id: 2,
+    henkiloId: "5",
+    paiva: "2026-12-15",
+    syy: "Luvaton poissaolo",
+    lisatiedot: ""
+  }
+];
 const henkilosto = [
   {
     id: "1", tuloAika: "", nimi: "Matti Meikäläinen", kielet: [], tila: "paikalla", UID: "", salasana: "123", kirjautumisLoki: [
@@ -147,9 +176,9 @@ const henkilosto = [
       { paiva: "2026-11-29", aika: "-", tila: "Poissa" },
       { paiva: "2026-11-28", aika: "09:23:44", tila: "Myöhässä" },
       { paiva: "2026-11-25", aika: "08:02:15", tila: "Ajoissa" }
-    ], syyLoki: [
-      {paiva: "2026-11-29", syy: "Sairaana"},
-      {paiva: "2026-12-15", syy: "Luvaton poissaolo"}
+    ], poissaoloIlmoitukset: [
+      { paiva: "2026-11-29", syy: "Sairaana" },
+      { paiva: "2026-12-15", syy: "Luvaton poissaolo" }
     ]
   },
   { id: "6", tuloAika: "", nimi: "Repe Reipas", kielet: [], tila: "poissa", UID: "", salasana: "123" }
@@ -205,6 +234,12 @@ function paivitaLasnaolijat() {
   if (paikallaOlijatTila) paikallaOlijatTila.textContent = paikallaOlijat;
   if (odottaaOlijatTila) odottaaOlijatTila.textContent = odottaaOlijat;
   if (poissaOlijatTila) poissaOlijatTila.textContent = poissaOlijat;
+}
+function haePoissaolot(henkiloId) {
+  const poissaolot = poissaoloIlmoitukset.filter((ilmoitus) =>
+    ilmoitus.henkiloId === henkiloId
+  );
+  return poissaolot;
 }
 //Sää osio
 
@@ -608,10 +643,8 @@ let peruutaNappi = null;
 let lahetysNappi = null;
 let salasanaTyontekijaNappi = null;
 let luonnosSalasana = "";
-
-
-const tilaLista = mahdollisetTilat.map((tila) => `<option value=${tila.tila}>${tila.tila}</option>`).join("");
-
+let valittuPoissaoloHenkiloId = null;
+let valittuHistoriaHenkilo = null;
 
 
 function nollaaTyontekijaLomake() {
@@ -663,22 +696,27 @@ function adminKayttajaLista() {
     }
     const kayttajaHistoria = henkiloLaatikkoAdmin.querySelector(".kayttaja-historia");
     if (kayttajaHistoria) {
-      kayttajaHistoria.addEventListener("click", () => historiaAdmin.showModal());
-      if (kayttajaHistoria && lokiOsaHistoriaAdmin && lokiLista) {
-        kayttajaHistoria.addEventListener("click", () => {
-          const henkilo = henkilosto[i];
-          if (!henkilo) return;
+      kayttajaHistoria.addEventListener("click", () => {
+        const henkilo = henkilosto[i];
+        if (!henkilo) return;
 
-          lokiOsaHistoriaAdmin.hidden = false;
-          asetaHistoriaModaaliTila(true);
-          naytaKirjautumisLoki(henkilo, lokiLista);
-        });
-      }
+        valittuHistoriaHenkilo = henkilo;
+
+        lokiOsaHistoriaAdmin.hidden = false;
+        poissaoloLokiHistoria.hidden = true;
+
+        asetaHistoriaModaaliTila(true);
+        naytaKirjautumisLoki(henkilo, lokiLista);
+
+        historiaAdmin.showModal();
+      });
     }
     const syyIlmoitus = henkiloLaatikkoAdmin.querySelector(".ilmoita-kayttajaa");
-    if(syyIlmoitus){
-      syyIlmoitus.addEventListener("click", () => historiaAdmin.showModal());
-
+    if (syyIlmoitus) {
+      syyIlmoitus.addEventListener("click", () => {
+        valittuPoissaoloHenkiloId = henkilosto[i].id;
+        poissaoloIlmoitusAdmin.showModal();
+      });
     }
     const palikka1 = henkiloLaatikkoAdmin.querySelector(".tila-palikka1");
     const palikka2 = henkiloLaatikkoAdmin.querySelector(".tila-palikka2");
@@ -715,8 +753,70 @@ function adminKayttajaLista() {
     }
   }
 }
+
+function naytaPoissaoloLoki(henkilo) {
+  const henkiloKohtaisetPoissaolot = haePoissaolot(henkilo.id);
+  poissaoloLokiLista.innerHTML = "";
+  henkiloKohtaisetPoissaolot.forEach((ilmoitus) => {
+    const tr = document.createElement("tr");
+    const paivaTd = document.createElement("td");
+    const syyTd = document.createElement("td");
+    const lisatiedotTd = document.createElement("td");
+    paivaTd.textContent = ilmoitus.paiva;
+    syyTd.textContent = ilmoitus.syy;
+    lisatiedotTd.textContent = ilmoitus.lisatiedot;
+    tr.appendChild(paivaTd);
+    tr.appendChild(syyTd);
+    tr.appendChild(lisatiedotTd);
+    poissaoloLokiLista.appendChild(tr);
+  })
+}
+if (historiaSyyt) {
+  historiaSyyt.addEventListener("click", () => {
+    if (!valittuHistoriaHenkilo) return;
+
+    lokiOsaHistoriaAdmin.hidden = true;
+    poissaoloLokiHistoria.hidden = false;
+
+    naytaPoissaoloLoki(valittuHistoriaHenkilo);
+  });
+}
+
+if (takaisinHistoria) {
+  takaisinHistoria.addEventListener("click", () => {
+    lokiOsaHistoriaAdmin.hidden = false;
+    poissaoloLokiHistoria.hidden = true;
+  });
+}
+
+if (suljePoissaoloIlmoitus) {
+  suljePoissaoloIlmoitus.addEventListener("click", () => {
+    poissaoloIlmoitusLomake.reset();
+    poissaoloIlmoitusAdmin.close();
+  });
+}
+if (poissaoloIlmoitusLomake) {
+  poissaoloIlmoitusLomake.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const valittuSyy = poissaoloSyy.value;
+    const valittuPoissaoloPaiva = poissaoloPaiva.value;
+    const valittuLisatiedot = poissaoloLisatiedot.value;
+    const valittuId = valittuPoissaoloHenkiloId;
+    const uusiPoissaoloIlmoitus = {
+      id: crypto.randomUUID(),
+      henkiloId: valittuId,
+      paiva: valittuPoissaoloPaiva,
+      syy: valittuSyy,
+      lisatiedot: valittuLisatiedot
+    }
+    poissaoloIlmoitukset.push(uusiPoissaoloIlmoitus)
+    poissaoloIlmoitusAdmin.close();
+    poissaoloIlmoitusLomake.reset();
+  })
+}
 paivitaLasnaolijat();
 adminKayttajaLista();
+
 //Dynaaminen työntekijän lisäys lomake ja kielivalinnat
 
 const dropdown = kieliLista.map((kieli) => `<option value=${kieli.id}>${kieli.nimi}</option>`).join("")
@@ -893,6 +993,7 @@ if (takaisinNappiAdmin && lokiOsaHistoriaAdmin) {
     asetaHistoriaModaaliTila(false);
   })
 }
+
 //henkilökortti modaalin toiminnot
 
 if (salasanaNappi && salasanaOsa && kulkutunnisteOsa) {
